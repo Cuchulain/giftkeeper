@@ -1,0 +1,47 @@
+# GiftKeeper – local / OrbStack stack (builds the image from this repository).
+#
+#   docker compose up -d --build        # http://localhost:8787
+#   docker compose logs -f giftkeeper
+#   docker compose down                 # keeps the data volume
+#
+# For production use compose.portainer.yaml (pre-built image, reverse proxy, HTTPS).
+#
+# GIFTKEEPER_IMAGE / GIFTKEEPER_CONTAINER_NAME / GIFTKEEPER_HOST_PORT exist so that
+# scripts/smoke-test.sh can run a second, fully separate instance; leave them unset.
+
+name: giftkeeper
+
+services:
+  giftkeeper:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ${GIFTKEEPER_IMAGE:-giftkeeper:local}
+    container_name: ${GIFTKEEPER_CONTAINER_NAME:-giftkeeper}
+    restart: unless-stopped
+    stop_grace_period: 20s
+    ports:
+      - "${GIFTKEEPER_HOST_PORT:-8787}:8080"
+    environment:
+      GIFTKEEPER_COOKIE_SECURE: "false" # plain HTTP on localhost; keep "true" behind HTTPS
+      GIFTKEEPER_LOG: ${GIFTKEEPER_LOG:-info}
+      GIFTKEEPER_LOG_FORMAT: ${GIFTKEEPER_LOG_FORMAT:-text}
+    volumes:
+      - giftkeeper-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m # suggestion; idle usage is far lower, raise it if you upload many large photos
+    healthcheck:
+      test: ["CMD", "/app/giftkeeper", "healthcheck"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+volumes:
+  giftkeeper-data:

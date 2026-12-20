@@ -1,0 +1,53 @@
+[package]
+name = "giftkeeper"
+version = "0.1.0"
+edition = "2024"
+license = "AGPL-3.0-or-later"
+description = "Self-hosted family gift tracker"
+publish = false
+
+[lib]
+name = "giftkeeper"
+path = "src/lib.rs"
+
+[[bin]]
+name = "giftkeeper"
+path = "src/main.rs"
+
+[dependencies]
+argon2 = "0.6.0"
+axum = { version = "0.8.9", features = ["multipart", "macros"] }
+chacha20poly1305 = "0.11.0"
+clap = { version = "4.6.10", features = ["derive", "env"] }
+csv = "1.4.0"
+flate2 = "1.1.11"
+hex = "0.4.3"
+image = { version = "0.25.10", default-features = false, features = ["jpeg", "png", "webp"] }
+jiff = { version = "0.2", features = ["tzdb-bundle-always"] }
+rand = "0.10.5"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+sha2 = "0.11.3"
+sqlx = { version = "0.9.1", default-features = false, features = ["sqlite", "runtime-tokio", "migrate", "macros"] }
+tar = "0.4.47"
+tokio = { version = "1.54.2", features = ["rt-multi-thread", "macros", "signal", "fs", "io-util", "time", "sync"] }
+tokio-util = "0.7.20"
+tower = { version = "0.5.3", features = ["util"] }
+tower-http = { version = "0.7.1", features = ["trace", "compression-gzip", "limit", "fs", "set-header"] }
+tracing = "0.1.45"
+tracing-subscriber = { version = "0.3.24", features = ["env-filter", "json"] }
+uuid = { version = "1.29.3", features = ["v4", "v7", "serde"] }
+
+[dev-dependencies]
+http-body-util = "0.1.5"
+tempfile = "3.27.0"
+
+# Dependencies are compiled with optimizations even in dev/test builds: Argon2 and
+# image decoding are unusably slow at opt-level 0.
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true

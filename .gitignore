@@ -1,0 +1,28 @@
+.kata.local.toml
+
+# Build output and dependencies
+target/
+node_modules/
+dist/
+.vite/
+coverage/
+
+# Runtime data and secrets
+/data/
+/backups/
+.env
+.env.*
+!.env.example
+*.db
+*.db-*
+*.sqlite*
+
+# Tests
+playwright-report/
+test-results/
+blob-report/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/

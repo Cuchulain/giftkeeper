@@ -1,0 +1,138 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  # Keep in sync with PNPM_VERSION in the Dockerfile. If frontend/package.json sets
+  # "packageManager", it must name the same version.
+  PNPM_VERSION: "12.29.0"
+  NODE_VERSION: "26"
+
+jobs:
+  backend:
+    name: Backend (fmt, clippy, test)
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: backend
+      - run: cargo fmt --check
+      - run: cargo clippy --locked --all-targets -- -D warnings
+      - run: cargo test --locked
+
+  frontend:
+    name: Frontend (check, test, build)
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with:
+          version: ${{ env.PNPM_VERSION }}
+          package_json_file: frontend/package.json
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+          cache-dependency-path: frontend/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - run: pnpm test
+      - run: pnpm build
+      - uses: actions/upload-artifact@v7
+        with:
+          name: frontend-dist
+          path: frontend/dist
+          if-no-files-found: error
+          retention-days: 3
+
+  e2e:
+    name: E2E (Playwright against the release binary)
+    runs-on: ubuntu-24.04
+    needs: frontend
+    env:
+      E2E_BASE_URL: http://127.0.0.1:8080
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: backend
+      - name: Build release binary
+        working-directory: backend
+        run: cargo build --release --locked
+      - uses: actions/download-artifact@v8
+        with:
+          name: frontend-dist
+          path: frontend/dist
+      - uses: pnpm/action-setup@v6
+        with:
+          version: ${{ env.PNPM_VERSION }}
+          package_json_file: frontend/package.json
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+          cache-dependency-path: frontend/pnpm-lock.yaml
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: pnpm install --frozen-lockfile
+      - name: Install Playwright browsers
+        working-directory: frontend
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Start server with a temporary database
+        run: |
+          data_dir="$(mktemp -d)"
+          echo "E2E_DATA_DIR=$data_dir" >> "$GITHUB_ENV"
+          GIFTKEEPER_BIND=127.0.0.1:8080 \
+          GIFTKEEPER_DATA_DIR="$data_dir" \
+          GIFTKEEPER_STATIC_DIR="$PWD/frontend/dist" \
+          GIFTKEEPER_COOKIE_SECURE=false \
+          GIFTKEEPER_LOG=info \
+            nohup backend/target/release/giftkeeper serve >"$RUNNER_TEMP/giftkeeper.log" 2>&1 &
+          echo $! > "$RUNNER_TEMP/giftkeeper.pid"
+          for _ in $(seq 1 30); do
+            if curl -fsS "$E2E_BASE_URL/api/health" >/dev/null 2>&1; then exit 0; fi
+            sleep 1
+          done
+          cat "$RUNNER_TEMP/giftkeeper.log"
+          echo "server did not become healthy" >&2
+          exit 1
+      - name: Run Playwright tests
+        working-directory: frontend
+        run: pnpm e2e
+      - name: Server log
+        if: failure()
+        run: cat "$RUNNER_TEMP/giftkeeper.log" || true
+      - name: Stop server
+        if: always()
+        run: kill "$(cat "$RUNNER_TEMP/giftkeeper.pid")" 2>/dev/null || true
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: playwright-report
+          path: |
+            frontend/playwright-report
+            frontend/test-results
+          if-no-files-found: ignore
+          retention-days: 7

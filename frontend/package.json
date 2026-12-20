@@ -1,0 +1,36 @@
+{
+  "name": "giftkeeper-frontend",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "license": "AGPL-3.0-or-later",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check": "svelte-check --tsconfig ./tsconfig.json --compiler-warnings state_referenced_locally:ignore,class_directive_deprecated:ignore,const_tag_deprecated:ignore",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "icons": "node scripts/gen-icons.mjs"
+  },
+  "devDependencies": {
+    "@lucide/svelte": "^1.94.0",
+    "@playwright/test": "^1.66.1",
+    "@resvg/resvg-js": "^2.6.2",
+    "@sveltejs/ts-content-mapper": "^0.2.1",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "fake-indexeddb": "^6.2.9",
+    "happy-dom": "^21.0.4",
+    "idb": "^8.0.4",
+    "svelte": "^5.62.0",
+    "svelte-check": "^4.8.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2",
+    "workbox-window": "^7.4.1"
+  }
+}

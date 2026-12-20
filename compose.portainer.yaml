@@ -1,0 +1,59 @@
+# GiftKeeper – production stack for Portainer (pre-built multi-arch image from GHCR).
+#
+# Required variable: GHCR_OWNER (lowercase GitHub user/organisation that publishes the image).
+# Defaults target https://darky.rebma.cz, Caddy's frontend-proxy network and the continuously deployed `edge` tag.
+# The container publishes no port: caddy-docker-proxy on the external network PROXY_NETWORK
+# terminates HTTPS and forwards to giftkeeper:8080 (see docs/reverse-proxy.md).
+
+name: giftkeeper
+
+services:
+  giftkeeper:
+    image: ghcr.io/${GHCR_OWNER:?Set GHCR_OWNER (lowercase GitHub owner of the image)}/giftkeeper:${GIFTKEEPER_VERSION:-edge}
+    container_name: giftkeeper
+    restart: unless-stopped
+    stop_grace_period: 20s
+    environment:
+      GIFTKEEPER_COOKIE_SECURE: ${GIFTKEEPER_COOKIE_SECURE:-true}
+      GIFTKEEPER_TRUST_PROXY: ${GIFTKEEPER_TRUST_PROXY:-true}
+      GIFTKEEPER_SESSION_TTL_DAYS: ${GIFTKEEPER_SESSION_TTL_DAYS:-30}
+      GIFTKEEPER_MAX_UPLOAD_MB: ${GIFTKEEPER_MAX_UPLOAD_MB:-10}
+      GIFTKEEPER_LOG: ${GIFTKEEPER_LOG:-info}
+      GIFTKEEPER_LOG_FORMAT: ${GIFTKEEPER_LOG_FORMAT:-json}
+      GIFTKEEPER_PUBLIC_URL: ${GIFTKEEPER_PUBLIC_URL:-https://darky.rebma.cz}
+      # Optional: passed through from the stack variables only when it is set.
+      GIFTKEEPER_SETUP_TOKEN:
+    volumes:
+      - giftkeeper-data:/data
+    networks:
+      - proxy
+    labels:
+      caddy: ${GIFTKEEPER_DOMAIN:-darky.rebma.cz}
+      caddy.reverse_proxy: "{{upstreams 8080}}"
+      caddy.header.Strict-Transport-Security: "max-age=31536000"
+      caddy_ingress_network: ${PROXY_NETWORK:-frontend-proxy}
+    # Optional: publish on the host loopback only (e.g. for a host-level proxy or SSH tunnel).
+    # ports:
+    #   - "127.0.0.1:8787:8080"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
+    healthcheck:
+      test: ["CMD", "/app/giftkeeper", "healthcheck"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+networks:
+  proxy:
+    external: true
+    name: ${PROXY_NETWORK:-frontend-proxy}
+
+volumes:
+  giftkeeper-data:

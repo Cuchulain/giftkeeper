@@ -1,0 +1,38 @@
+# VCS / editor
+.git
+.github
+.gitignore
+.kata.toml
+.kata.local.toml
+.idea
+.vscode
+.DS_Store
+
+# Build output and dependencies (rebuilt inside the image)
+**/target
+**/node_modules
+**/dist
+
+# Runtime data and secrets: never part of an image
+data
+backups
+.env
+.env.*
+!.env.example
+*.db
+*.db-*
+*.sqlite*
+
+# Test artifacts
+**/test-results
+**/playwright-report
+**/coverage
+**/.vite
+
+# Not needed for the build
+docs
+scripts
+*.md
+compose*.yaml
+Dockerfile
+.dockerignore
