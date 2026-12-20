@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { intlLocale, t } from '../lib/i18n/index.svelte';
+  import { intlLocale, t, tn } from '../lib/i18n/index.svelte';
   import { formatDate } from '../lib/dates';
   import { formatMoney } from '../lib/money';
   import type { GiftRef } from '../lib/types';
@@ -17,7 +17,7 @@
 
 <section class="card card-pad" aria-labelledby="{testid}-h" data-testid={testid}>
   <h3 id="{testid}-h" class="mb-2 flex items-center justify-between text-base font-semibold">
-    {title}<span class="badge" aria-label={t('dashboard.count', { n: refs.length })}>{refs.length}</span>
+    {title}<span class="badge" aria-label={tn('dashboard.count', refs.length)}>{refs.length}</span>
   </h3>
   {#if refs.length === 0}
     <p class="text-sm text-muted">{empty}</p>

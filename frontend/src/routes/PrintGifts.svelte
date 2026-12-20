@@ -3,7 +3,7 @@
   import { formatDate, today } from '../lib/dates';
   import { applyFilters, parseFilters } from '../lib/filters';
   import { giftTotal, sumGiftMoney } from '../lib/finance';
-  import { intlLocale, t } from '../lib/i18n/index.svelte';
+  import { intlLocale, t, tn } from '../lib/i18n/index.svelte';
   import { paymentLabel, statusLabel } from '../lib/labels';
   import { formatMoney } from '../lib/money';
   import { route } from '../lib/router.svelte';
@@ -21,7 +21,7 @@
     <p class="self-center text-sm text-muted">{t('print.pdfHint')}</p>
   </div>
   <h1 class="mb-1 text-2xl font-semibold">{t('print.giftsTitle')}</h1>
-  <p class="mb-3 text-sm text-muted">{formatDate(today(), intlLocale())} · {t('gifts.count', { n: rows.length })}</p>
+  <p class="mb-3 text-sm text-muted">{formatDate(today(), intlLocale())} · {tn('gifts.count', rows.length)}</p>
   <table class="table" data-testid="print-gifts-table">
     <caption class="sr-only">{t('print.giftsTitle')}</caption>
     <thead>

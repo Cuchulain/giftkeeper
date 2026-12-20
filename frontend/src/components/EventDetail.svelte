@@ -4,7 +4,7 @@
   import { applyServerRecord, create, isPending, mutate, remove, store } from '../lib/data.svelte';
   import { daysUntil, formatDateLong, shiftYear } from '../lib/dates';
   import { budgetLine, giftTotal, personMoney, sumGiftMoney } from '../lib/finance';
-  import { intlLocale, t } from '../lib/i18n/index.svelte';
+  import { intlLocale, t, tn } from '../lib/i18n/index.svelte';
   import { countdownLabel, eventStatusLabel, kindLabel } from '../lib/labels';
   import { formatMoney } from '../lib/money';
   import { navigate } from '../lib/router.svelte';
@@ -176,7 +176,7 @@
                       {#if person}<Avatar {person} size={28} />{/if}
                       <a href="/people/{r.person_id}" class="!text-ink font-medium">{person?.name ?? '…'}</a>
                     </span>
-                    <span class="text-xs font-normal text-muted">{t('events.giftsCount', { n: giftsFor(r.person_id).length })}</span>
+                    <span class="text-xs font-normal text-muted">{tn('events.giftsCount', giftsFor(r.person_id).length)}</span>
                   </th>
                   <td class="min-w-28">
                     {#if own}

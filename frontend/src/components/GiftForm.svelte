@@ -197,7 +197,7 @@
   }
 </script>
 
-<form class="space-y-6" onsubmit={submit} novalidate data-testid="gift-form">
+<form class="space-y-6 [&>section+section]:border-t [&>section+section]:border-line [&>section+section]:pt-6" onsubmit={submit} novalidate data-testid="gift-form">
   <section class="space-y-4" aria-labelledby="gf-basic">
     <h2 id="gf-basic" class="text-lg font-semibold">{t('gift.form.basic')}</h2>
     <Field label={t('field.title')} id="gf-title" error={errors.title} required>
@@ -302,9 +302,9 @@
       <Field label={t('field.url')} id="gf-url" error={errors.url}><input id="gf-url" class="input" type="url" inputmode="url" bind:value={url} aria-invalid={!!errors.url} data-testid="gift-url" /></Field>
       <Field label={t('field.order_number')} id="gf-ordnum"><input id="gf-ordnum" class="input" maxlength="200" bind:value={orderNumber} /></Field>
       <Field label={t('field.tracking_url')} id="gf-track" error={errors.tracking_url}><input id="gf-track" class="input" type="url" inputmode="url" bind:value={trackingUrl} aria-invalid={!!errors.tracking_url} /></Field>
-      <Field label={t('field.ordered_at')} id="gf-ordered"><input id="gf-ordered" class="input" type="date" bind:value={orderedAt} max={today()} /></Field>
-      <Field label={t('field.expected_delivery_at')} id="gf-expected"><input id="gf-expected" class="input" type="date" bind:value={expectedAt} data-testid="gift-expected" /></Field>
-      <Field label={t('field.delivered_at')} id="gf-delivered"><input id="gf-delivered" class="input" type="date" bind:value={deliveredAt} /></Field>
+      <Field label={t('field.ordered_at')} id="gf-ordered"><input id="gf-ordered" class="input" class:is-empty={!orderedAt} type="date" bind:value={orderedAt} max={today()} /></Field>
+      <Field label={t('field.expected_delivery_at')} id="gf-expected"><input id="gf-expected" class="input" class:is-empty={!expectedAt} type="date" bind:value={expectedAt} data-testid="gift-expected" /></Field>
+      <Field label={t('field.delivered_at')} id="gf-delivered"><input id="gf-delivered" class="input" class:is-empty={!deliveredAt} type="date" bind:value={deliveredAt} /></Field>
       <Field label={t('field.hiding_place')} id="gf-hiding"><input id="gf-hiding" class="input" maxlength="200" bind:value={hidingPlace} /></Field>
       <Field label={t('field.purchased_by')} id="gf-purch"><input id="gf-purch" class="input" maxlength="200" bind:value={purchasedBy} /></Field>
       <Field label={t('field.wrapped_by')} id="gf-wrap"><input id="gf-wrap" class="input" maxlength="200" bind:value={wrappedBy} /></Field>
@@ -336,18 +336,24 @@
       <h2 id="gf-privacy" class="text-lg font-semibold">{t('gift.form.privacy')}</h2>
       <fieldset>
         <legend class="label">{t('field.visibility')}</legend>
-        <div class="space-y-1">
+        <div class="grid gap-2 sm:grid-cols-3">
           {#each VISIBILITIES as v (v)}
-            <label class="flex items-start gap-2">
-              <input type="radio" class="mt-1" name="gf-vis" value={v} bind:group={visibility} data-testid="gift-visibility-{v}" />
-              <span><span class="font-medium">{visibilityLabel(v)}</span><span class="hint block">{t(`visibility.${v}.hint`)}</span></span>
+            <label class="flex cursor-pointer items-start gap-2.5 rounded-xl border border-line p-3 transition-colors hover:bg-surface-2 has-checked:border-primary has-checked:bg-primary-soft">
+              <input type="radio" class="mt-0.5" name="gf-vis" value={v} bind:group={visibility} data-testid="gift-visibility-{v}" />
+              <span class="min-w-0"><span class="font-medium">{visibilityLabel(v)}</span><span class="hint mt-0.5 block">{t(`visibility.${v}.hint`)}</span></span>
             </label>
           {/each}
         </div>
       </fieldset>
       {#if visibility !== 'private'}
-        <CheckList legend={t('gift.sharedWith')} items={userItems} bind:selected={sharedWith} testid="gift-shared-with" />
-        {#if userItems.length === 0}<p class="hint">{t('gift.noOtherUsers')}</p>{/if}
+        {#if userItems.length === 0}
+          <div>
+            <p class="label">{t('gift.sharedWith')}</p>
+            <p class="hint">{t('gift.noOtherUsers')}</p>
+          </div>
+        {:else}
+          <CheckList legend={t('gift.sharedWith')} items={userItems} bind:selected={sharedWith} testid="gift-shared-with" />
+        {/if}
       {/if}
       {#if surpriseRisk.length > 0}
         <p class="flex items-start gap-2 rounded-xl border border-danger bg-danger-soft p-3 text-sm" role="alert" data-testid="gift-surprise-warning">

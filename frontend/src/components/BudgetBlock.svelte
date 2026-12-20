@@ -9,7 +9,7 @@
   const f = (v: number | null) => formatMoney(v, intlLocale());
 </script>
 
-<div class="space-y-2" data-testid={testid}>
+<div class="@container space-y-2" data-testid={testid}>
   <div class="flex flex-wrap items-baseline justify-between gap-2">
     <h3 class="text-base font-semibold">{label}</h3>
     {#if line.over_budget}
@@ -19,10 +19,10 @@
   {#if line.budget !== null}
     <ProgressBar value={line.expected} max={line.budget} over={line.over_budget} label={label} />
   {/if}
-  <dl class="grid grid-cols-2 gap-x-4 gap-y-0.5 text-sm sm:grid-cols-4">
-    <div><dt class="text-muted">{t('budget.budget')}</dt><dd class="font-medium">{line.budget === null ? t('budget.notSet') : f(line.budget)}</dd></div>
-    <div><dt class="text-muted">{t('finance.expected')}</dt><dd class="font-medium">{f(line.expected)}</dd></div>
-    <div><dt class="text-muted">{t('finance.netPaid')}</dt><dd class="font-medium">{f(line.net_paid)}</dd></div>
-    <div><dt class="text-muted">{t('budget.remaining')}</dt><dd class="font-medium">{line.remaining === null ? '–' : f(line.remaining)}</dd></div>
+  <dl class="grid grid-cols-2 gap-x-4 gap-y-2 text-sm @md:grid-cols-4">
+    <div class="min-w-0"><dt class="truncate text-muted">{t('budget.budget')}</dt><dd class="font-medium tabular-nums">{line.budget === null ? t('budget.notSet') : f(line.budget)}</dd></div>
+    <div class="min-w-0"><dt class="truncate text-muted">{t('finance.expected')}</dt><dd class="font-medium tabular-nums">{f(line.expected)}</dd></div>
+    <div class="min-w-0"><dt class="truncate text-muted" title={t('finance.netPaidHint')}>{t('finance.netPaid')}</dt><dd class="font-medium tabular-nums">{f(line.net_paid)}</dd></div>
+    <div class="min-w-0"><dt class="truncate text-muted">{t('budget.remaining')}</dt><dd class="font-medium tabular-nums" class:text-danger={line.remaining !== null && line.remaining < 0}>{line.remaining === null ? '–' : f(line.remaining)}</dd></div>
   </dl>
 </div>

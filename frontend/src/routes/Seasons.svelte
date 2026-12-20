@@ -1,7 +1,7 @@
 <script lang="ts">
   import { Plus } from '@lucide/svelte';
   import { mutate } from '../lib/data.svelte';
-  import { intlLocale, t } from '../lib/i18n/index.svelte';
+  import { intlLocale, t, tn } from '../lib/i18n/index.svelte';
   import { formatMoney } from '../lib/money';
   import { sumGiftMoney } from '../lib/finance';
   import { toast } from '../lib/toast.svelte';
@@ -42,7 +42,7 @@
       {@const st = stats(s.id)}
       <li class="card card-pad space-y-2" data-testid="season-card" data-season-id={s.id}>
         <h2 class="text-lg font-semibold"><a href="/seasons/{s.id}" class="text-ink no-underline hover:underline" data-testid="season-link">{s.name}</a></h2>
-        <p class="text-sm text-muted">{s.year} · {t('seasons.eventsCount', { n: st.events })}</p>
+        <p class="text-sm text-muted">{s.year} · {tn('seasons.eventsCount', st.events)}</p>
         <p class="text-sm">{t('finance.expected')}: <strong>{formatMoney(st.money.expected, intlLocale())}</strong>{#if s.budget !== null} / {formatMoney(s.budget, intlLocale())}{/if}</p>
         <div class="flex flex-wrap gap-2 pt-1">
           <a href="/seasons/{s.id}" class="btn btn-sm btn-primary">{t('seasons.overview')}</a>

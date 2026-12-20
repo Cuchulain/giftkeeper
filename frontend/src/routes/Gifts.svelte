@@ -5,7 +5,7 @@
   import { currentYear } from '../lib/dates';
   import { activeFilterCount, applyFilters, DEFAULT_FILTERS, filtersToParams, parseFilters, SORT_KEYS, type GiftFilters } from '../lib/filters';
   import { giftTotal } from '../lib/finance';
-  import { intlLocale, t } from '../lib/i18n/index.svelte';
+  import { intlLocale, t, tn } from '../lib/i18n/index.svelte';
   import { paymentLabel, priorityLabel, statusLabel } from '../lib/labels';
   import { formatMoney } from '../lib/money';
   import { buildQuery, navigate, route, router, setQuery } from '../lib/router.svelte';
@@ -82,7 +82,7 @@
   ] as const;
 </script>
 
-<PageHeader title={t('nav.gifts')} subtitle={t('gifts.count', { n: rows.length })}>
+<PageHeader title={t('nav.gifts')} subtitle={tn('gifts.count', rows.length)}>
   {#snippet actions()}
     <a href="/gifts/new" class="btn btn-primary" data-testid="gift-new"><Plus size={18} aria-hidden="true" />{t('gift.new')}</a>
     <a href="/print/gifts{queryString}" class="btn" data-testid="gifts-print"><Printer size={17} aria-hidden="true" /><span class="hidden sm:inline">{t('common.print')}</span></a>

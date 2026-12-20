@@ -140,7 +140,7 @@
         </Field>
       {:else}
         <Field label={t('field.birth_date')} id="pf-birth" error={errors.birth_date}>
-          <input id="pf-birth" class="input" type="date" bind:value={birthDate} data-testid="person-birth" />
+          <input id="pf-birth" class="input" class:is-empty={!birthDate} type="date" bind:value={birthDate} data-testid="person-birth" />
         </Field>
       {/if}
       <label class="mt-1 flex items-center gap-2 text-sm"><input type="checkbox" class="size-4" bind:checked={unknownYear} />{t('people.unknownYear')}</label>

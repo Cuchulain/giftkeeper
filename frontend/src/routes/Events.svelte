@@ -2,7 +2,7 @@
   import { Plus } from '@lucide/svelte';
   import { currentYear, daysUntil, formatDate } from '../lib/dates';
   import { sumGiftMoney, isGone, READY_STATUSES } from '../lib/finance';
-  import { intlLocale, t } from '../lib/i18n/index.svelte';
+  import { intlLocale, t, tn } from '../lib/i18n/index.svelte';
   import { countdownLabel, eventStatusLabel } from '../lib/labels';
   import { formatMoney } from '../lib/money';
   import { buildQuery, navigate, route, setQuery } from '../lib/router.svelte';
@@ -107,7 +107,7 @@
                   <div class="min-w-0 flex-1">
                     <h3 class="truncate text-base font-semibold"><a href="/events/{e.id}" class="text-ink no-underline hover:underline" data-testid="event-link">{e.name}</a></h3>
                     <p class="text-sm text-muted">{formatDate(e.date, intlLocale())}{#if e.status === 'active'}{' · '}{countdownLabel(days)}{/if}</p>
-                    <p class="mt-1 text-sm">{t('events.cardStats', { ready: s.ready, total: s.total, people: s.recipients })}</p>
+                    <p class="mt-1 text-sm">{t('events.cardStats', { ready: s.ready, total: s.total, people: tn('events.peopleCount', s.recipients) })}</p>
                     <p class="text-sm text-muted">{formatMoney(s.money.expected, intlLocale())}{#if e.budget !== null} / {formatMoney(e.budget, intlLocale())}{/if}</p>
                     {#if e.status !== 'active'}<span class="badge mt-1">{eventStatusLabel(e.status)}</span>{/if}
                   </div>

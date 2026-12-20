@@ -2,7 +2,7 @@
 
 import { formatDate } from './dates';
 import { store } from './data.svelte';
-import { hasKey, intlLocale, t } from './i18n/index.svelte';
+import { hasKey, intlLocale, t, tn } from './i18n/index.svelte';
 import { eventStatusLabel, kindLabel, paymentLabel, priorityLabel, statusLabel, visibilityLabel } from './labels';
 import { formatMoney } from './money';
 import type { EntityName, EventKind, EventStatus, GiftStatus, PaymentStatus, Priority, Visibility } from './types';
@@ -61,7 +61,7 @@ export function formatFieldValue(field: string, value: unknown): string {
       }
       return '–';
     case 'shared_with':
-      return Array.isArray(value) ? t('conflict.nUsers', { n: value.length }) : '–';
+      return Array.isArray(value) ? tn('conflict.nUsers', value.length) : '–';
   }
   if (typeof value === 'boolean') return value ? t('common.yes') : t('common.no');
   return String(value);

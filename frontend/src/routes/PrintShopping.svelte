@@ -2,7 +2,7 @@
   import { ArrowLeft, Printer } from '@lucide/svelte';
   import { formatDate, today } from '../lib/dates';
   import { giftTotal } from '../lib/finance';
-  import { intlLocale, t } from '../lib/i18n/index.svelte';
+  import { intlLocale, t, tn } from '../lib/i18n/index.svelte';
   import { formatMoney } from '../lib/money';
   import { personName, view } from '../lib/view.svelte';
   import type { Gift } from '../lib/types';
@@ -36,7 +36,7 @@
     <p class="self-center text-sm text-muted">{t('print.pdfHint')}</p>
   </div>
   <h1 class="mb-1 text-2xl font-semibold">{t('print.shoppingTitle')}</h1>
-  <p class="mb-4 text-sm text-muted">{formatDate(today(), intlLocale())} · {t('gifts.count', { n: toBuy.length })}</p>
+  <p class="mb-4 text-sm text-muted">{formatDate(today(), intlLocale())} · {tn('gifts.count', toBuy.length)}</p>
 
   {#if toBuy.length === 0}
     <p>{t('print.shoppingEmpty')}</p>

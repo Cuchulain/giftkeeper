@@ -110,7 +110,7 @@
                 </th>
                 {#each o.events as ev (ev.id)}
                   {@const c = row.cells[ev.id]}
-                  <td class="p-0 align-top {c ? stateClass[c.state] : 'cell-na'}">
+                  <td class="border-l border-line p-0 align-top {c ? stateClass[c.state] : 'cell-na'}">
                     {#if c}
                       {#if clickable(c)}
                         <a href={href(row.person_id, ev)} class="block min-h-14 p-3 !text-ink no-underline hover:underline" data-testid="overview-cell-{row.person_id}-{ev.id}" data-state={c.state}>{@render cellBody(c)}</a>
