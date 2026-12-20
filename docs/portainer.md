@@ -70,9 +70,16 @@ Postup:
    - `GIFTKEEPER_DOMAIN=darky.rebma.cz`
    - `GIFTKEEPER_PUBLIC_URL=https://darky.rebma.cz`
    - `GIFTKEEPER_SETUP_TOKEN=<jednorázový dlouhý token>` (jen do založení prvního účtu)
-3. Ve stacku zapněte webhook a zkopírujte jeho URL.
-4. V GitHubu nastavte repository secret `PORTAINER_WEBHOOK_URL` na tuto URL.
-5. Push do `main` nebo ruční `workflow_dispatch` image sestaví a webhookem vyvolá redeploy. Stack musí mít v Portaineru zapnuté stažení nové image / repull image, aby se `edge` po webhooku opravdu obnovil.
+3. Ve stacku zapněte webhook a zapněte *Re-pull image* (`AutoUpdate.ForcePullImage`). Bez toho webhook
+   stack znovu nasadí se starou image, protože tag `edge` se nemění.
+4. V GitHubu nastavte repository secret `PORTAINER_WEBHOOK_URL` na URL webhooku.
+5. Push do `main` nebo ruční `workflow_dispatch` image sestaví a webhookem vyvolá redeploy.
+
+Repozitář je soukromý, proto Portainer potřebuje ke gitu přihlášení: GitOps source stacku
+(*GitOps → Sources*) musí používat sdílený Git credential s tokenem, který má k repozitáři přístup
+pro čtení. Image v GHCR je veřejná, takže pro registry žádné přihlášení potřeba není.
+URL webhooku nikomu neukazujte, redeploy spustí bez přihlášení. Pokud unikne, vygenerujte ve stacku
+nový webhook a aktualizujte secret.
 
 ## Ruční aktualizace
 
