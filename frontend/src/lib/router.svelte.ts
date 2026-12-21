@@ -180,6 +180,24 @@ export function setQuery(params: Record<string, string | number | boolean | null
   router.search = location.search;
 }
 
+const RETURN_BASE = 'http://return.invalid';
+
+/**
+ * Validates a `?return=` target: only same-app paths are accepted, never another origin
+ * (`//evil`, `/\evil`, `/<TAB>/evil` and absolute URLs are rejected), so it cannot become an open redirect.
+ */
+export function safeReturnPath(raw: string | null | undefined): string | undefined {
+  if (!raw || !raw.startsWith('/')) return undefined;
+  let url: URL;
+  try {
+    url = new URL(raw, RETURN_BASE);
+  } catch {
+    return undefined;
+  }
+  if (url.origin !== RETURN_BASE) return undefined;
+  return url.pathname + url.search + url.hash;
+}
+
 export function back(fallback = '/'): void {
   if (history.length > 1) history.back();
   else navigate(fallback, { replace: true });

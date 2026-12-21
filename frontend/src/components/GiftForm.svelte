@@ -21,8 +21,10 @@
     giftId?: string;
     initial?: Partial<{ title: string; url: string; event_id: string; person_id: string; status: GiftStatus; description: string }>;
     oncancel: () => void;
+    /** Where to go after saving (validated app path); defaults to the gift detail. */
+    returnTo?: string;
   }
-  let { giftId, initial = {}, oncancel }: Props = $props();
+  let { giftId, initial = {}, oncancel, returnTo }: Props = $props();
 
   const existing = giftId ? store.gift.get(giftId) : undefined;
   const isOwner = !existing || existing.owner_id === auth.user?.id;
@@ -179,11 +181,11 @@
       if (existing) {
         await mutate('gift', existing.id, fields);
         toast(t('gift.saved'), 'success');
-        navigate(`/gifts/${existing.id}`);
+        navigate(returnTo ?? `/gifts/${existing.id}`, { replace: !!returnTo });
       } else {
         const created = await create('gift', fields);
         toast(t('gift.created'), 'success');
-        navigate(`/gifts/${created.id}`);
+        navigate(returnTo ?? `/gifts/${created.id}`, { replace: !!returnTo });
       }
     } catch (err) {
       toast(err instanceof Error ? err.message : String(err), 'error');

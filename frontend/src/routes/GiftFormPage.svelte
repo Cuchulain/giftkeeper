@@ -1,7 +1,7 @@
 <script lang="ts">
   import { store } from '../lib/data.svelte';
   import { t } from '../lib/i18n/index.svelte';
-  import { back, route } from '../lib/router.svelte';
+  import { back, route, safeReturnPath } from '../lib/router.svelte';
   import type { GiftStatus } from '../lib/types';
   import GiftForm from '../components/GiftForm.svelte';
   import PageHeader from '../components/PageHeader.svelte';
@@ -17,6 +17,7 @@
     person_id: q.get('person_id') ?? undefined,
     status: (q.get('status') as GiftStatus | null) ?? undefined
   });
+  const returnTo = $derived(safeReturnPath(q.get('return')));
 </script>
 
 <div class="mx-auto max-w-3xl">
@@ -26,7 +27,7 @@
   {:else}
     <div class="card card-pad">
       {#key giftId ?? 'new'}
-        <GiftForm {giftId} {initial} oncancel={() => back(giftId ? `/gifts/${giftId}` : '/gifts')} />
+        <GiftForm {giftId} {initial} {returnTo} oncancel={() => back(returnTo ?? (giftId ? `/gifts/${giftId}` : '/gifts'))} />
       {/key}
     </div>
   {/if}

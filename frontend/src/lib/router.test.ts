@@ -1,5 +1,18 @@
 import { describe, expect, it } from 'vitest';
-import { buildQuery, isActivePath, matchPath, sectionOf } from './router.svelte';
+import { buildQuery, isActivePath, matchPath, safeReturnPath, sectionOf } from './router.svelte';
+
+describe('safeReturnPath', () => {
+  it('keeps app paths with their query and hash', () => {
+    expect(safeReturnPath('/gifts?status=idea&q=kniha')).toBe('/gifts?status=idea&q=kniha');
+    expect(safeReturnPath('/gifts')).toBe('/gifts');
+    expect(safeReturnPath('/people/1#x')).toBe('/people/1#x');
+  });
+  it('rejects anything that could leave the app (open redirect)', () => {
+    for (const bad of ['https://evil.example/', '//evil.example', '/\\evil.example', '/\t/evil.example', '/\n/evil.example', 'javascript:alert(1)', 'gifts', '', null, undefined]) {
+      expect(safeReturnPath(bad), String(bad)).toBeUndefined();
+    }
+  });
+});
 
 describe('matchPath', () => {
   it('matches static routes', () => {

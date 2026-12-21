@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { ArrowDownAZ, ArrowUpAZ, Download, Filter, Plus, Printer, RotateCcw, Search } from '@lucide/svelte';
+  import { ArrowDownAZ, ArrowUpAZ, Download, Filter, Pencil, Plus, Printer, RotateCcw, Search } from '@lucide/svelte';
   import { download, saveBlob } from '../lib/api';
   import { isPending } from '../lib/data.svelte';
   import { currentYear } from '../lib/dates';
@@ -46,6 +46,9 @@
     if (names.length <= 2) return names.join(', ');
     return `${names.slice(0, 2).join(', ')} +${names.length - 2}`;
   }
+
+  /** Edit link that returns to this list with the current filters after saving. */
+  const editHref = (id: string) => `/gifts/${id}/edit?return=${encodeURIComponent('/gifts' + router.search)}`;
 
   function open(id: string) {
     navigate(`/gifts/${id}${location.search}`);
@@ -223,6 +226,7 @@
               <th scope="col">{t('field.status')}</th>
               <th scope="col" class="num">{t('gift.total')}</th>
               <th scope="col" class="hidden xl:table-cell">{t('field.payment_status')}</th>
+              <th scope="col" class="w-px"><span class="sr-only">{t('common.actions')}</span></th>
             </tr>
           </thead>
           <tbody>
@@ -239,6 +243,9 @@
                 <td><StatusMenu gift={g} /></td>
                 <td class="num">{formatMoney(giftTotal(g), intlLocale())}</td>
                 <td class="hidden xl:table-cell">{paymentLabel(g.payment_status)}</td>
+                <td class="w-px">
+                  <a href={editHref(g.id)} class="btn btn-sm btn-icon" title={t('common.edit')} aria-label="{t('common.edit')}: {g.title}" data-testid="gift-row-edit"><Pencil size={15} aria-hidden="true" /></a>
+                </td>
               </tr>
             {/each}
           </tbody>
@@ -259,6 +266,7 @@
               <StatusMenu gift={g} />
               <span class="badge">{paymentLabel(g.payment_status)}</span>
               {#if isPending('gift', g.id)}<span class="badge badge-gold">{t('sync.waiting')}</span>{/if}
+              <a href={editHref(g.id)} class="btn btn-sm ml-auto" aria-label="{t('common.edit')}: {g.title}" data-testid="gift-card-edit"><Pencil size={15} aria-hidden="true" />{t('common.edit')}</a>
             </div>
           </li>
         {/each}
