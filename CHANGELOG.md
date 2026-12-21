@@ -3,7 +3,7 @@
 Formát vychází z [Keep a Changelog](https://keepachangelog.com/cs/1.1.0/), verzování dle
 [Semantic Versioning](https://semver.org/lang/cs/).
 
-## [0.1.0] – Unreleased
+## [0.1.0] – 2026-12-21
 
 ### Added
 
@@ -20,6 +20,9 @@ Formát vychází z [Keep a Changelog](https://keepachangelog.com/cs/1.1.0/), ve
   (seznamy, přehledy, statistiky, rozpočty, fotky, historie, exporty, synchronizace).
 - Finance v celých haléřích: plánováno, závazně, zaplaceno, vráceno, očekáváno; rozpočty osoby, události, sezóny a roku.
 - Přehled (dashboard), sezónní přehled osoba × událost, statistiky s meziročním porovnáním.
+- Pokrytí osob × událostí aktuální sezóny přímo na přehledu; řazení osob podle připravenosti; proklik na dárky
+  osoby v sezóně.
+- Úprava dárku přímo ze seznamu s návratem do seznamu se zachovanými filtry.
 - Fotografie: kontrola magic bytes, překódování do JPEG bez EXIF/GPS, náhledy.
 - Synchronizační protokol (pull/push, slučování na úrovni polí, konflikty), offline PWA s IndexedDB na účet.
 - Web Share Target pro sdílení odkazů z Androidu do aplikace.
@@ -27,6 +30,7 @@ Formát vychází z [Keep a Changelog](https://keepachangelog.com/cs/1.1.0/), ve
 - Záloha (`VACUUM INTO` + fotografie) a obnova: v aplikaci i příkazy `giftkeeper backup` / `restore`,
   `giftkeeper set-password` pro obnovu přístupu správce.
 - Docker image (multi-stage, distroless, non-root, read-only rootfs, healthcheck) pro linux/amd64 a linux/arm64,
-  `compose.yaml` pro OrbStack, `compose.portainer.yaml` pro produkci, GitHub Actions (CI, publikace do GHCR).
+  `compose.yaml` pro OrbStack, `compose.portainer.yaml` pro produkci, GitHub Actions (CI, publikace do GHCR,
+  redeploy stacku přes Portainer webhook).
 - Skripty `scripts/backup.sh`, `scripts/restore.sh`, `scripts/smoke-test.sh`.
 - Česká dokumentace včetně uživatelské příručky; české a anglické rozhraní.
