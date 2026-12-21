@@ -3,9 +3,9 @@ name: Docker image
 # Builds the multi-arch image natively (amd64 on ubuntu-24.04, arm64 on ubuntu-24.04-arm),
 # pushes each architecture by digest and merges them into one manifest list on GHCR.
 #   push to main      -> :edge and :sha-<short>
-#   tag vX.Y.Z        -> :X.Y.Z, :X.Y (and :X from 1.0), :latest, :sha-<short>
+#   tag vX.Y.Z        -> :X.Y.Z, :X.Y, :X, :latest, :sha-<short>
 #   pull request      -> build only, nothing is pushed
-#   after push/tag    -> POST secrets.PORTAINER_WEBHOOK_URL to redeploy the Portainer stack
+#   push to main or manual run -> POST secrets.PORTAINER_WEBHOOK_URL to redeploy the Portainer stack (tags don't redeploy)
 
 on:
   push:
