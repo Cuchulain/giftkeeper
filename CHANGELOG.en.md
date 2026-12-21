@@ -12,10 +12,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - English version of the documentation (`*.en.md`) with a language switch.
 - Language before sign-in follows the browser (Czech/Slovak → Czech, otherwise English), and the login screen has a
   Čeština/English switch.
+- Instance currency setting (administrator): CZK, EUR, USD, GBP, CHF, PLN, HUF, SEK, NOK, DKK, RON, CAD, AUD, NZD.
+  Amounts are not converted, only relabeled. `GET /api/settings` returns the `currencies` list.
 
 ### Changed
 
 - Money fields use the decimal separator and currency symbol of the UI language (`Kč` / `CZK`).
+- `PATCH /api/settings` only accepts a currency from the `currencies` list (previously any three-letter code).
 - The app description in the PWA manifest is in English.
 
 ## [0.1.0] – 2026-12-21

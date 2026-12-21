@@ -83,7 +83,10 @@ deliver, wrap and give.
 - **Payment**: Unpaid, Paid, Refunded. For a refund you also record the **refunded amount** (it cannot exceed the amount paid).
 - The summaries distinguish: **Planned** (Idea, Selected), **Committed** (Ordered through Given), **Paid**, **Refunded**
   and **Expected spending** (planned + committed; for cancelled and returned gifts only the money that actually went out).
-- Amounts are entered like `129,50` and stored in whole hellers (100 hellers = 1 CZK); nothing is ever lost to rounding.
+- Amounts are entered like `129,50` (or `129.50`) and stored in whole hundredths (hellers for CZK); nothing is ever
+  lost to rounding. The administrator chooses the currency for the whole app in **Settings → Backup and restore
+  (administrator) → Server** (default CZK; currencies with two minor digits are offered). Changing the currency does not
+  convert existing amounts, it only relabels them.
 - Ideas without an event do not count toward event, season or year totals. A gift belongs to the year of its event.
 
 ### Shared gifts and price splitting

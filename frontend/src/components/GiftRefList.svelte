@@ -1,7 +1,7 @@
 <script lang="ts">
   import { intlLocale, t, tn } from '../lib/i18n/index.svelte';
   import { formatDate } from '../lib/dates';
-  import { formatMoney } from '../lib/money';
+  import { money } from '../lib/currency.svelte';
   import type { GiftRef } from '../lib/types';
   import { personName } from '../lib/view.svelte';
 
@@ -30,7 +30,7 @@
             {#if g.recipient_ids.length}<span class="text-muted">{' → '}{g.recipient_ids.map((id) => personName(id)).join(', ')}</span>{/if}
             {#if showDelivery && g.expected_delivery_at}<span class="block text-xs text-danger">{t('dashboard.expected', { date: formatDate(g.expected_delivery_at, intlLocale()) })}</span>{/if}
           </span>
-          <span class="num shrink-0 text-muted">{formatMoney(g.total, intlLocale())}</span>
+          <span class="num shrink-0 text-muted">{money(g.total)}</span>
         </li>
       {/each}
     </ul>

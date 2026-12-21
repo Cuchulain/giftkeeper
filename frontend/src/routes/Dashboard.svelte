@@ -6,7 +6,7 @@
   import { intlLocale, t } from '../lib/i18n/index.svelte';
   import { countdownLabel } from '../lib/labels';
   import { createModel } from '../lib/readmodels.svelte';
-  import { formatMoney } from '../lib/money';
+  import { money } from '../lib/currency.svelte';
   import type { Dashboard, SeasonOverview } from '../lib/types';
   import { eventName, personName, view } from '../lib/view.svelte';
   import BudgetBlock from '../components/BudgetBlock.svelte';
@@ -26,7 +26,7 @@
   const empty = $derived(dataState.ready && view.events.length === 0 && view.people.length === 0 && view.gifts.length === 0);
 
   function overBudgetLabel(o: Dashboard['over_budget'][number]): string {
-    const over = formatMoney(o.expected - o.budget, intlLocale());
+    const over = money(o.expected - o.budget);
     switch (o.scope) {
       case 'event':
         return t('dashboard.over.event', { name: eventName(o.id), amount: over });
@@ -89,13 +89,13 @@
                 <div>
                   <div class="mb-1 flex justify-between text-sm">
                     <span>{t('budget.budget')}</span>
-                    <span class="font-medium" class:text-danger={u.money.over_budget}>{formatMoney(u.money.expected, intlLocale())} / {formatMoney(u.money.budget, intlLocale())}</span>
+                    <span class="font-medium" class:text-danger={u.money.over_budget}>{money(u.money.expected)} / {money(u.money.budget)}</span>
                   </div>
                   <ProgressBar value={u.money.expected} max={u.money.budget} over={u.money.over_budget} label={t('budget.budget')} />
-                  {#if u.money.over_budget}<p class="mt-1 text-xs font-semibold text-danger">{t('budget.over', { amount: formatMoney(u.money.expected - u.money.budget, intlLocale()) })}</p>{/if}
+                  {#if u.money.over_budget}<p class="mt-1 text-xs font-semibold text-danger">{t('budget.over', { amount: money(u.money.expected - u.money.budget) })}</p>{/if}
                 </div>
               {:else}
-                <p class="text-sm text-muted">{t('finance.expected')}: <span class="font-medium text-ink">{formatMoney(u.money.expected, intlLocale())}</span></p>
+                <p class="text-sm text-muted">{t('finance.expected')}: <span class="font-medium text-ink">{money(u.money.expected)}</span></p>
               {/if}
               {#if u.recipients_without_gift > 0}
                 <p class="flex items-center gap-1.5 text-sm text-danger"><UserX size={15} aria-hidden="true" />{t('dashboard.withoutGift', { n: u.recipients_without_gift })}</p>

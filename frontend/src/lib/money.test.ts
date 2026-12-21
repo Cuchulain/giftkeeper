@@ -78,6 +78,13 @@ describe('currencySymbol', () => {
     expect(formatMoney(129900, 'en-GB')).toContain(currencySymbol('en-GB'));
     expect(formatMoney(129900, 'cs-CZ')).toContain(currencySymbol('cs-CZ'));
   });
+
+  it('follows the instance currency in both UI languages', () => {
+    expect(currencySymbol('cs-CZ', 'EUR')).toBe('€');
+    expect(currencySymbol('en-GB', 'EUR')).toBe('€');
+    expect(formatMoney(129950, 'en-GB', 'EUR')).toBe('€1,299.50');
+    expect(formatMoney(129900, 'cs-CZ', 'EUR').replace(/\s/g, ' ')).toBe('1 299 €');
+  });
 });
 
 describe('moneyToInput / csv', () => {

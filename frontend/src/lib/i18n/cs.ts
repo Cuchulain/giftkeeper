@@ -585,6 +585,7 @@ export const cs = {
   'backup.confirmText': 'Soubor „{name}“ nahradí po restartu kontejneru všechna současná data. Pokračovat?',
   'backup.server': 'Server',
   'backup.currency': 'Měna',
+  'backup.currencyHint': 'Platí pro celou aplikaci. Změna jen přeznačí existující částky, nepřepočítá je.',
   'backup.timezone': 'Časové pásmo',
   'backup.defaultLocale': 'Výchozí jazyk',
 

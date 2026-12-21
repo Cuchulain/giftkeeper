@@ -17,12 +17,20 @@ use crate::solstice::december_solstice_date;
 use crate::state::AppState;
 use crate::util::{is_valid_timezone, now_ts, today_in};
 
+/// Instance currencies (ISO 4217) the app supports. Amounts are stored in hundredths, so only currencies with
+/// two minor digits are allowed.
+pub const CURRENCIES: &[&str] = &[
+    "CZK", "EUR", "USD", "GBP", "CHF", "PLN", "HUF", "SEK", "NOK", "DKK", "RON", "CAD", "AUD",
+    "NZD",
+];
+
 async fn read_settings(conn: &mut sqlx::SqliteConnection) -> AppResult<Value> {
     let mut out = Map::new();
     for key in ["currency", "timezone", "default_locale"] {
         let v = crate::db::setting(conn, key).await?.unwrap_or(Value::Null);
         out.insert(key.into(), v);
     }
+    out.insert("currencies".into(), json!(CURRENCIES));
     Ok(Value::Object(out))
 }
 
@@ -42,7 +50,7 @@ pub async fn patch(
     for (k, v) in &body {
         let s = v.as_str();
         match (k.as_str(), s) {
-            ("currency", Some(c)) if c.len() == 3 && c.bytes().all(|b| b.is_ascii_uppercase()) => {
+            ("currency", Some(c)) if CURRENCIES.contains(&c) => {
                 updates.push(("currency", c.to_string()))
             }
             ("timezone", Some(t)) if is_valid_timezone(t) => {

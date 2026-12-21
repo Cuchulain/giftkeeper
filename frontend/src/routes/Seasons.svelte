@@ -1,8 +1,8 @@
 <script lang="ts">
   import { Plus } from '@lucide/svelte';
   import { mutate } from '../lib/data.svelte';
-  import { intlLocale, t, tn } from '../lib/i18n/index.svelte';
-  import { formatMoney } from '../lib/money';
+  import { t, tn } from '../lib/i18n/index.svelte';
+  import { money } from '../lib/currency.svelte';
   import { sumGiftMoney } from '../lib/finance';
   import { toast } from '../lib/toast.svelte';
   import { view } from '../lib/view.svelte';
@@ -43,7 +43,7 @@
       <li class="card card-pad space-y-2" data-testid="season-card" data-season-id={s.id}>
         <h2 class="text-lg font-semibold"><a href="/seasons/{s.id}" class="text-ink no-underline hover:underline" data-testid="season-link">{s.name}</a></h2>
         <p class="text-sm text-muted">{s.year} · {tn('seasons.eventsCount', st.events)}</p>
-        <p class="text-sm">{t('finance.expected')}: <strong>{formatMoney(st.money.expected, intlLocale())}</strong>{#if s.budget !== null} / {formatMoney(s.budget, intlLocale())}{/if}</p>
+        <p class="text-sm">{t('finance.expected')}: <strong>{money(st.money.expected)}</strong>{#if s.budget !== null} / {money(s.budget)}{/if}</p>
         <div class="flex flex-wrap gap-2 pt-1">
           <a href="/seasons/{s.id}" class="btn btn-sm btn-primary">{t('seasons.overview')}</a>
           <button type="button" class="btn btn-sm" onclick={() => mutate('season', s.id, { archived: true }).then(() => toast(t('seasons.archived'), 'success'))}>{t('common.archive')}</button>

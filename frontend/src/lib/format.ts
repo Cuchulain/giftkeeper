@@ -4,7 +4,7 @@ import { formatDate } from './dates';
 import { store } from './data.svelte';
 import { hasKey, intlLocale, t, tn } from './i18n/index.svelte';
 import { eventStatusLabel, kindLabel, paymentLabel, priorityLabel, statusLabel, visibilityLabel } from './labels';
-import { formatMoney } from './money';
+import { money } from './currency.svelte';
 import type { EntityName, EventKind, EventStatus, GiftStatus, PaymentStatus, Priority, Visibility } from './types';
 import { groupLabel, personName } from './view.svelte';
 
@@ -26,7 +26,7 @@ export function fieldLabel(field: string): string {
 
 export function formatFieldValue(field: string, value: unknown): string {
   if (value === null || value === undefined || value === '') return '–';
-  if (MONEY_FIELDS.includes(field) && typeof value === 'number') return formatMoney(value, intlLocale());
+  if (MONEY_FIELDS.includes(field) && typeof value === 'number') return money(value);
   if (DATE_FIELDS.includes(field) && typeof value === 'string') return formatDate(value, intlLocale());
   switch (field) {
     case 'status':
@@ -55,7 +55,7 @@ export function formatFieldValue(field: string, value: unknown): string {
       if (Array.isArray(value)) {
         return value
           .map((r: { person_id: string; share_amount: number | null }) =>
-            r.share_amount === null ? personName(r.person_id) : `${personName(r.person_id)} (${formatMoney(r.share_amount, intlLocale())})`
+            r.share_amount === null ? personName(r.person_id) : `${personName(r.person_id)} (${money(r.share_amount)})`
           )
           .join(', ');
       }

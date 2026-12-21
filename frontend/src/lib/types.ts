@@ -27,6 +27,8 @@ export interface Settings {
   currency: string;
   timezone: string;
   default_locale: Locale;
+  /** Supported instance currencies (read-only). */
+  currencies: string[];
 }
 
 export interface YearBudget {

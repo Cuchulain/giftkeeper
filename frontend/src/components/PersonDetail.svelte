@@ -5,7 +5,7 @@
   import { addMoney, giftTotal, personMoney, zeroMoney } from '../lib/finance';
   import { intlLocale, t } from '../lib/i18n/index.svelte';
   import { countdownLabel } from '../lib/labels';
-  import { formatMoney } from '../lib/money';
+  import { money } from '../lib/currency.svelte';
   import { toast } from '../lib/toast.svelte';
   import type { Gift, Money } from '../lib/types';
   import { groupLabel, view } from '../lib/view.svelte';
@@ -41,7 +41,7 @@
   const nextBirthday = $derived(nextOccurrence(person?.birth_date));
   const nextNameDay = $derived(nextOccurrence(person?.name_day));
   let editing = $state(false);
-  const f = (v: number | null) => formatMoney(v, intlLocale());
+  const f = (v: number | null) => money(v);
 </script>
 
 {#if !person}

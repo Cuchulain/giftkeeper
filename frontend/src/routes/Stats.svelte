@@ -2,7 +2,7 @@
   import { currentYear, formatMonthShort, formatDateTime } from '../lib/dates';
   import { intlLocale, t } from '../lib/i18n/index.svelte';
   import { statusLabel } from '../lib/labels';
-  import { formatMoney } from '../lib/money';
+  import { money } from '../lib/currency.svelte';
   import { buildQuery, route, setQuery } from '../lib/router.svelte';
   import { createModel } from '../lib/readmodels.svelte';
   import type { BudgetLine, Budgets, GiftStatus, Stats } from '../lib/types';
@@ -16,7 +16,7 @@
   const budgets = createModel<Budgets>(() => `/budgets${buildQuery({ year })}`);
   const s = $derived(stats.data);
   const b = $derived(budgets.data);
-  const f = (v: number | null) => formatMoney(v, intlLocale());
+  const f = (v: number | null) => money(v);
 
   interface BudgetRow {
     key: string;

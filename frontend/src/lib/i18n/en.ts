@@ -568,6 +568,7 @@ export const en: Record<MessageKey, string> = {
   'backup.confirmText': 'The file “{name}” will replace all current data after the container restarts. Continue?',
   'backup.server': 'Server',
   'backup.currency': 'Currency',
+  'backup.currencyHint': 'Applies to the whole app. Changing it only relabels existing amounts; nothing is converted.',
   'backup.timezone': 'Time zone',
   'backup.defaultLocale': 'Default language',
 

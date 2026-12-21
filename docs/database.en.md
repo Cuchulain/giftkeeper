@@ -12,7 +12,7 @@ names in writes) come from the whitelist of field descriptions in `backend/src/e
 | Topic | Rule |
 |---|---|
 | Identifiers | UUID as text (lowercase, with hyphens). The client may generate IDs for synced entities itself. |
-| Money | `INTEGER` in hellers (`12900` = 129.00 CZK), never `REAL`. Values `0 … 100 000 000 000`. `i64` in code. |
+| Money | `INTEGER` in hundredths of the instance currency (setting `currency`, default CZK: hellers; `12900` = 129.00 CZK), never `REAL`. Values `0 … 100 000 000 000`. `i64` in code. |
 | Date | `TEXT` `YYYY-MM-DD`; a recurring date without a year `--MM-DD` (`birth_date`, `name_day`). |
 | Timestamp | `TEXT` RFC 3339 UTC with milliseconds (`2026-12-20T16:00:00.000Z`) – sorts lexicographically. |
 | Boolean | `INTEGER` 0/1 with `CHECK`; a JSON boolean in the API. |
@@ -47,7 +47,7 @@ Deleting a user (`DELETE /api/users/:id`) is hard (`DELETE`): their gifts, sessi
 A single row (`id = 1`) with the global `seq` counter.
 
 ### `settings`
-`key` / `value` (JSON). Keys: `currency` (`"CZK"`), `timezone` (`"Europe/Prague"`), `default_locale` (`"cs"`).
+`key` / `value` (JSON). Keys: `currency` (`"CZK"`; only currencies with two minor digits, list in `backend/src/api/settings.rs`), `timezone` (`"Europe/Prague"`), `default_locale` (`"cs"`).
 
 ### `users`
 | Column | Meaning |

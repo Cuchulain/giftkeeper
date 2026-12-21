@@ -3,7 +3,7 @@
   import { COVERAGE_SORTS, sortCoverageRows, type CoverageSort } from '../lib/coverage';
   import { formatDate } from '../lib/dates';
   import { intlLocale, t } from '../lib/i18n/index.svelte';
-  import { formatMoney } from '../lib/money';
+  import { money } from '../lib/currency.svelte';
   import type { CellState, GiftEvent, OverviewCell, SeasonOverview } from '../lib/types';
   import { md } from '../lib/viewport.svelte';
   import { personName } from '../lib/view.svelte';
@@ -56,9 +56,9 @@
       {stateLabel(c.state)}
     </span>
     {#if c.total > 0}
-      <span class="text-xs">{t('overview.cellCount', { ready: c.ready, total: c.total })} · {formatMoney(c.spent, intlLocale())}</span>
+      <span class="text-xs">{t('overview.cellCount', { ready: c.ready, total: c.total })} · {money(c.spent)}</span>
     {/if}
-    {#if c.budget !== null}<span class="text-xs text-muted">{t('budget.budget')} {formatMoney(c.budget, intlLocale())}</span>{/if}
+    {#if c.budget !== null}<span class="text-xs text-muted">{t('budget.budget')} {money(c.budget)}</span>{/if}
   </span>
 {/snippet}
 
@@ -109,7 +109,7 @@
               </td>
             {/each}
             <td class="num font-semibold">
-              <a href={personHref(row.person_id)} class="!text-ink no-underline hover:underline" aria-label="{personLabel(row.person_id)}: {formatMoney(row.total, intlLocale())}">{formatMoney(row.total, intlLocale())}</a>
+              <a href={personHref(row.person_id)} class="!text-ink no-underline hover:underline" aria-label="{personLabel(row.person_id)}: {money(row.total)}">{money(row.total)}</a>
             </td>
           </tr>
         {/each}
@@ -121,12 +121,12 @@
             {@const line = o.totals[ev.id]}
             <td class="align-top">
               {#if line}
-                <span class="font-semibold" class:text-danger={line.over_budget}>{formatMoney(line.expected, intlLocale())}</span>
-                {#if line.budget !== null}<span class="block text-xs text-muted">/ {formatMoney(line.budget, intlLocale())}{#if line.over_budget}{' · '}{t('budget.overShort')}{/if}</span>{/if}
+                <span class="font-semibold" class:text-danger={line.over_budget}>{money(line.expected)}</span>
+                {#if line.budget !== null}<span class="block text-xs text-muted">/ {money(line.budget)}{#if line.over_budget}{' · '}{t('budget.overShort')}{/if}</span>{/if}
               {/if}
             </td>
           {/each}
-          <td class="num font-bold" data-testid="overview-grand-total">{formatMoney(o.season_total.expected, intlLocale())}</td>
+          <td class="num font-bold" data-testid="overview-grand-total">{money(o.season_total.expected)}</td>
         </tr>
       </tfoot>
     </table>
@@ -138,7 +138,7 @@
       <li class="card card-pad space-y-2" data-person-id={row.person_id}>
         <a href={personHref(row.person_id)} class="flex min-h-11 items-center justify-between gap-2 !text-ink no-underline" title={personLabel(row.person_id)} data-testid="overview-card-person-{row.person_id}">
           <svelte:element this={`h${level}`} class="text-base font-semibold">{personName(row.person_id)}{#if row.is_self}<span class="badge ml-1">{t('overview.you')}</span>{/if}</svelte:element>
-          <span class="num font-semibold">{formatMoney(row.total, intlLocale())}</span>
+          <span class="num font-semibold">{money(row.total)}</span>
         </a>
         <ul class="m-0 list-none space-y-1.5 p-0">
           {#each o.events as ev (ev.id)}

@@ -5,9 +5,9 @@
   import { currentYear } from '../lib/dates';
   import { activeFilterCount, applyFilters, DEFAULT_FILTERS, filtersToParams, parseFilters, SORT_KEYS, type GiftFilters } from '../lib/filters';
   import { giftTotal } from '../lib/finance';
-  import { intlLocale, t, tn } from '../lib/i18n/index.svelte';
+  import { t, tn } from '../lib/i18n/index.svelte';
   import { paymentLabel, priorityLabel, statusLabel } from '../lib/labels';
-  import { formatMoney } from '../lib/money';
+  import { money } from '../lib/currency.svelte';
   import { buildQuery, navigate, route, router, setQuery } from '../lib/router.svelte';
   import { toast } from '../lib/toast.svelte';
   import { md } from '../lib/viewport.svelte';
@@ -241,7 +241,7 @@
                 <td>{recipientsLabel(g) || '–'}</td>
                 <td class="hidden xl:table-cell">{g.event_id ? (view.events.find((e) => e.id === g.event_id)?.name ?? '…') : '–'}</td>
                 <td><StatusMenu gift={g} /></td>
-                <td class="num">{formatMoney(giftTotal(g), intlLocale())}</td>
+                <td class="num">{money(giftTotal(g))}</td>
                 <td class="hidden xl:table-cell">{paymentLabel(g.payment_status)}</td>
                 <td class="w-px">
                   <a href={editHref(g.id)} class="btn btn-sm btn-icon" title={t('common.edit')} aria-label="{t('common.edit')}: {g.title}" data-testid="gift-row-edit"><Pencil size={15} aria-hidden="true" /></a>
@@ -259,7 +259,7 @@
           <li class="card card-pad" data-testid="gift-card" data-gift-id={g.id}>
             <div class="flex items-start justify-between gap-2">
               <a href="/gifts/{g.id}" class="min-w-0 text-base font-semibold break-words">{g.title}</a>
-              <span class="num font-semibold">{formatMoney(giftTotal(g), intlLocale())}</span>
+              <span class="num font-semibold">{money(giftTotal(g))}</span>
             </div>
             <p class="mt-0.5 text-sm text-muted">{recipientsLabel(g) || t('gift.noRecipients')}{#if g.event_id}{' · '}{view.events.find((e) => e.id === g.event_id)?.name ?? '…'}{/if}</p>
             <div class="mt-2 flex flex-wrap items-center gap-2">

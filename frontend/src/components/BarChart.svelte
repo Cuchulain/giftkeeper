@@ -9,7 +9,8 @@
 
 <script lang="ts">
   import { t, intlLocale } from '../lib/i18n/index.svelte';
-  import { formatMoney, formatMoneyCompact } from '../lib/money';
+  import { money } from '../lib/currency.svelte';
+  import { formatMoneyCompact } from '../lib/money';
 
   interface Props {
     bars: Bar[];
@@ -23,7 +24,7 @@
   }
   let { bars, title, primaryLabel, secondaryLabel, unit = 'money', orientation = 'vertical', testid }: Props = $props();
 
-  const fmt = (v: number) => (unit === 'money' ? formatMoney(v, intlLocale()) : String(v));
+  const fmt = (v: number) => (unit === 'money' ? money(v) : String(v));
   const fmtShort = (v: number) => (unit === 'money' ? formatMoneyCompact(v, intlLocale()) : String(v));
   const max = $derived(Math.max(1, ...bars.flatMap((b) => [b.value, b.secondary ?? 0])));
 

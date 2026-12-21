@@ -24,7 +24,8 @@ služba, žádná telemetrie, žádné externí fonty ani skripty.
 - **Soukromí** – dárek může být soukromý, sdílený s rodinou, nebo sdílený jen s vybranými lidmi;
   obdarovaný (propojený účet) ho nevidí. Správce nemá k cizím dárkům v aplikaci žádný přístup navíc.
 - **Rozpočty a statistiky** – rozpočet osoby, události, sezóny i roku; meziroční porovnání, rozpad podle kategorií,
-  osob a měsíců. Všechny částky se počítají v celých haléřích (žádná desetinná čísla).
+  osob a měsíců. Všechny částky se počítají v celých setinách měny (žádná desetinná čísla); měnu instance volí
+  správce (výchozí CZK).
 - **Offline a synchronizace** – PWA se instaluje na plochu telefonu, data se ukládají lokálně a změny
   se synchronizují po návratu připojení; konflikty se řeší dialogem, nic se nepřepíše potichu.
 - **Export a záloha** – CSV (pro české Excel) a JSON, import JSON, tisk přehledu, záloha a obnova celé instance.

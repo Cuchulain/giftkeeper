@@ -7,7 +7,7 @@
   import { allocateGiftMoney, giftMoney, giftTotal } from '../lib/finance';
   import { intlLocale, t } from '../lib/i18n/index.svelte';
   import { eventStatusLabel, nextStatus, paymentLabel, priorityLabel, statusLabel, visibilityLabel } from '../lib/labels';
-  import { formatMoney } from '../lib/money';
+  import { money } from '../lib/currency.svelte';
   import { createModel } from '../lib/readmodels.svelte';
   import { navigate } from '../lib/router.svelte';
   import { setGiftStatus } from '../lib/giftActions';
@@ -22,7 +22,7 @@
   const gift = $derived(store.gift.get(giftId));
   const event = $derived(gift?.event_id ? store.event.get(gift.event_id) : undefined);
   const isOwner = $derived(gift?.owner_id === auth.user?.id);
-  const money = $derived(gift ? giftMoney(gift) : null);
+  const amounts = $derived(gift ? giftMoney(gift) : null);
   const total = $derived(gift ? giftTotal(gift) : 0);
   const shares = $derived(gift && gift.recipients.length > 1 ? allocateGiftMoney(gift) : []);
   const history = createModel<GiftHistoryEntry[]>(() => (gift && gift.version > 0 ? `/gifts/${giftId}/history` : null));
@@ -97,7 +97,7 @@
           <ul class="m-0 list-none p-0">
             {#each gift.recipients as r (r.person_id)}
               <li><a href="/people/{r.person_id}">{personName(r.person_id)}</a>
-                {#if shares.length}<span class="text-muted">{' – '}{formatMoney(shares.find((s) => s.person_id === r.person_id)?.money.expected ?? 0, intlLocale())}</span>{/if}
+                {#if shares.length}<span class="text-muted">{' – '}{money(shares.find((s) => s.person_id === r.person_id)?.money.expected ?? 0)}</span>{/if}
               </li>
             {/each}
           </ul>
@@ -147,13 +147,13 @@
     <section aria-labelledby="gd-money" class="rounded-xl bg-surface-2 p-3">
       <h3 id="gd-money" class="mb-2 text-sm font-semibold">{t('gift.form.money')}</h3>
       <dl class="grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 text-sm">
-        <dt class="text-muted">{t('field.estimated_price')}</dt><dd class="num">{formatMoney(gift.estimated_price, intlLocale())}</dd>
-        <dt class="text-muted">{t('field.actual_price')}</dt><dd class="num">{formatMoney(gift.actual_price, intlLocale())}</dd>
-        <dt class="text-muted">{t('field.shipping_cost')}</dt><dd class="num">{formatMoney(gift.shipping_cost, intlLocale())}</dd>
-        <dt class="font-semibold">{t('gift.total')}</dt><dd class="num font-semibold" data-testid="gift-detail-total">{formatMoney(total, intlLocale())}</dd>
-        {#if money && money.refunded > 0}
-          <dt class="text-muted">{t('field.refunded_amount')}</dt><dd class="num">{formatMoney(money.refunded, intlLocale())}</dd>
-          <dt class="text-muted">{t('finance.netPaid')}</dt><dd class="num">{formatMoney(money.net_paid, intlLocale())}</dd>
+        <dt class="text-muted">{t('field.estimated_price')}</dt><dd class="num">{money(gift.estimated_price)}</dd>
+        <dt class="text-muted">{t('field.actual_price')}</dt><dd class="num">{money(gift.actual_price)}</dd>
+        <dt class="text-muted">{t('field.shipping_cost')}</dt><dd class="num">{money(gift.shipping_cost)}</dd>
+        <dt class="font-semibold">{t('gift.total')}</dt><dd class="num font-semibold" data-testid="gift-detail-total">{money(total)}</dd>
+        {#if amounts && amounts.refunded > 0}
+          <dt class="text-muted">{t('field.refunded_amount')}</dt><dd class="num">{money(amounts.refunded)}</dd>
+          <dt class="text-muted">{t('finance.netPaid')}</dt><dd class="num">{money(amounts.net_paid)}</dd>
         {/if}
       </dl>
       <div class="mt-3" role="radiogroup" aria-label={t('field.payment_status')}>

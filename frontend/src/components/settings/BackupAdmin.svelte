@@ -1,6 +1,7 @@
 <script lang="ts">
   import { Download, Upload } from '@lucide/svelte';
   import { ApiError, download, isNetworkError, patch, saveBlob, upload } from '../../lib/api';
+  import { setCurrency } from '../../lib/currency.svelte';
   import { today } from '../../lib/dates';
   import { t } from '../../lib/i18n/index.svelte';
   import { createModel } from '../../lib/readmodels.svelte';
@@ -53,6 +54,18 @@
     }
   }
 
+  async function changeCurrency(code: string) {
+    try {
+      const saved = await patch<Settings>('/settings', { currency: code });
+      await setCurrency(saved.currency);
+      await settings.reload();
+      toast(t('settings.saved'), 'success');
+    } catch (e) {
+      toast(e instanceof ApiError ? e.message : t('common.needsOnline'), 'error');
+      await settings.reload();
+    }
+  }
+
   async function setDefaultLocale(l: Locale) {
     try {
       await patch('/settings', { default_locale: l });
@@ -80,7 +93,13 @@
     <h3 class="mb-1 text-base font-semibold">{t('backup.server')}</h3>
     {#if settings.data}
       <dl class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
-        <dt class="text-muted">{t('backup.currency')}</dt><dd>{settings.data.currency}</dd>
+        <dt class="text-muted">{t('backup.currency')}</dt>
+        <dd>
+          <select class="select !w-auto" value={settings.data.currency} aria-label={t('backup.currency')} aria-describedby="currency-hint" onchange={(e) => changeCurrency(e.currentTarget.value)} data-testid="settings-currency">
+            {#each settings.data.currencies as code (code)}<option value={code}>{code}</option>{/each}
+          </select>
+          <p id="currency-hint" class="hint mt-1">{t('backup.currencyHint')}</p>
+        </dd>
         <dt class="text-muted">{t('backup.timezone')}</dt><dd>{settings.data.timezone}</dd>
         <dt class="text-muted">{t('backup.defaultLocale')}</dt>
         <dd>

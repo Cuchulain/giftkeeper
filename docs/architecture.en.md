@@ -77,7 +77,7 @@ compose.portainer.yaml  production, prebuilt image from GHCR, external proxy net
 - **Read models** (dashboard, season overview, statistics) are computed on the server (privacy enforcement); the latest response is cached in IndexedDB for offline browsing. Local calculations (`finance.ts`, the same rules as `money.rs`) provide instant totals in lists and detail views.
 - **Logout**: deletes that account's IndexedDB, the read-model cache and unregisters user data from the SW cache (the SW caches only the app shell and static assets, never `/api/*`).
 - **PWA**: `vite-plugin-pwa` (Workbox), a manifest with `share_target` (GET `/share` with `title`, `text`, `url`), custom icons (SVG + PNG 192/512 + maskable), `display: standalone`.
-- **i18n**: `src/lib/i18n/{cs,en}.ts`, type-checked keys, `Intl.NumberFormat('cs-CZ', {style:'currency', currency:'CZK'})`, `Intl.DateTimeFormat` with `timeZone: 'Europe/Prague'`.
+- **i18n**: `src/lib/i18n/{cs,en}.ts`, type-checked keys, `Intl.NumberFormat` with the UI language and the instance currency (`src/lib/currency.svelte.ts`, setting `currency`), `Intl.DateTimeFormat` with `timeZone: 'Europe/Prague'`.
 - **UI**: Tailwind CSS 4 with tokens (forest green, muted gold, cream, burgundy), light/dark mode following the system plus a manual choice, on desktop a left panel + a detail side panel, on mobile bottom navigation + a "New gift" FAB, keyboard shortcuts, WCAG 2.2 AA (contrast, focus ring, `aria-*`, targets ≥ 24×24 px, ≥ 44 px on mobile).
 
 ## Security (summary)

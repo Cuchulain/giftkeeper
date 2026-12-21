@@ -83,7 +83,9 @@ doručit, zabalit a předat.
 - **Stav platby**: nezaplaceno, zaplaceno, vráceno. U vrácení evidujete i **vrácenou částku** (nemůže být vyšší než zaplacená).
 - Souhrny rozlišují: **plánováno** (nápad, vybráno), **závazně** (objednáno až předáno), **zaplaceno**, **vráceno**
   a **očekáváno** (plánováno + závazné; u zrušených a vrácených jen peníze, které opravdu odešly).
-- Částky se zadávají jako `129,50` a ukládají se v celých haléřích; nikdy se neztrácí zaokrouhlením.
+- Částky se zadávají jako `129,50` (nebo `129.50`) a ukládají se v celých setinách (u korun v haléřích); nikdy se
+  neztrácí zaokrouhlením. Měnu celé aplikace volí správce v **Nastavení → Záloha a obnova (správce) → Server**
+  (výchozí CZK; nabízí měny se dvěma desetinnými místy). Změna měny existující částky nepřepočítá, jen je přeznačí.
 - Nápady bez události se do součtů události, sezóny ani roku nepočítají. Dárek patří do roku své události.
 
 ### Společné dárky a rozdělení ceny

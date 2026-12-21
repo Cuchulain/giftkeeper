@@ -5,13 +5,13 @@
   import { giftTotal, sumGiftMoney } from '../lib/finance';
   import { intlLocale, t, tn } from '../lib/i18n/index.svelte';
   import { paymentLabel, statusLabel } from '../lib/labels';
-  import { formatMoney } from '../lib/money';
+  import { money } from '../lib/currency.svelte';
   import { route } from '../lib/router.svelte';
   import { personName, view } from '../lib/view.svelte';
 
   const rows = $derived(applyFilters(view.gifts, parseFilters(route.query), view.filterContext));
   const total = $derived(sumGiftMoney(rows));
-  const f = (v: number) => formatMoney(v, intlLocale());
+  const f = (v: number) => money(v);
 </script>
 
 <div class="print-page mx-auto max-w-5xl p-4">

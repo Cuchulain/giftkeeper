@@ -12,7 +12,7 @@ sloupců u zápisů) pocházejí z whitelistu popisů polí v `backend/src/entit
 | Téma | Pravidlo |
 |---|---|
 | Identifikátory | UUID jako text (malá písmena, s pomlčkami). Klient smí ID u synchronizovaných entit generovat sám. |
-| Peníze | `INTEGER` v haléřích (`12900` = 129,00 Kč), nikdy `REAL`. Hodnoty `0 … 100 000 000 000`. V kódu `i64`. |
+| Peníze | `INTEGER` v setinách měny instance (nastavení `currency`, výchozí CZK: haléře; `12900` = 129,00 Kč), nikdy `REAL`. Hodnoty `0 … 100 000 000 000`. V kódu `i64`. |
 | Datum | `TEXT` `YYYY-MM-DD`; opakující se datum bez roku `--MM-DD` (`birth_date`, `name_day`). |
 | Časová značka | `TEXT` RFC 3339 UTC s milisekundami (`2026-12-20T16:00:00.000Z`) – řadí se lexikograficky. |
 | Boolean | `INTEGER` 0/1 s `CHECK`; v API JSON boolean. |
@@ -47,7 +47,7 @@ Smazání uživatele (`DELETE /api/users/:id`) je tvrdé (`DELETE`): jeho dárky
 Jediný řádek (`id = 1`) s globálním počítadlem `seq`.
 
 ### `settings`
-`key` / `value` (JSON). Klíče: `currency` (`"CZK"`), `timezone` (`"Europe/Prague"`), `default_locale` (`"cs"`).
+`key` / `value` (JSON). Klíče: `currency` (`"CZK"`; jen měny se dvěma desetinnými místy, seznam v `backend/src/api/settings.rs`), `timezone` (`"Europe/Prague"`), `default_locale` (`"cs"`).
 
 ### `users`
 | Sloupec | Význam |

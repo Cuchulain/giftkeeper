@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { currencyCode } from '../lib/currency.svelte';
   import { getLocale, intlLocale, t } from '../lib/i18n/index.svelte';
   import { currencySymbol, moneyToInput, tryParseMoney } from '../lib/money';
 
@@ -28,7 +29,7 @@
 
   // The parser accepts both separators; the formatted value follows the UI language.
   const decimalSeparator = $derived(getLocale() === 'en' ? '.' : ',');
-  const symbol = $derived(currencySymbol(intlLocale()));
+  const symbol = $derived(currencySymbol(intlLocale(), currencyCode()));
 
   let text = $state(moneyToInput(value, getLocale() === 'en' ? '.' : ','));
   let last: number | null | undefined = value;

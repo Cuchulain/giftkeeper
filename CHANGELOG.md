@@ -12,10 +12,13 @@ Formát vychází z [Keep a Changelog](https://keepachangelog.com/cs/1.1.0/), ve
 - Anglická verze dokumentace (`*.en.md`) s přepínačem jazyka.
 - Jazyk před přihlášením podle prohlížeče (čeština/slovenština → čeština, jinak angličtina) a přepínač
   Čeština/English na přihlašovací obrazovce.
+- Nastavení měny instance (správce): CZK, EUR, USD, GBP, CHF, PLN, HUF, SEK, NOK, DKK, RON, CAD, AUD, NZD.
+  Částky se nepřepočítávají, jen přeznačí. `GET /api/settings` vrací seznam `currencies`.
 
 ### Changed
 
 - Pole pro částky používají oddělovač desetin a symbol měny podle jazyka rozhraní (`Kč` / `CZK`).
+- `PATCH /api/settings` přijme jen měnu ze seznamu `currencies` (dřív jakýkoli třípísmenný kód).
 - Popis aplikace v manifestu PWA je anglicky.
 
 ## [0.1.0] – 2026-12-21

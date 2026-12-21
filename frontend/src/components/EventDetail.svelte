@@ -6,7 +6,7 @@
   import { budgetLine, giftTotal, personMoney, sumGiftMoney } from '../lib/finance';
   import { intlLocale, t, tn } from '../lib/i18n/index.svelte';
   import { countdownLabel, eventStatusLabel, kindLabel } from '../lib/labels';
-  import { formatMoney } from '../lib/money';
+  import { money } from '../lib/currency.svelte';
   import { navigate } from '../lib/router.svelte';
   import { syncNow } from '../lib/sync.svelte';
   import { toast } from '../lib/toast.svelte';
@@ -186,7 +186,7 @@
                     {/if}
                   </td>
                   <td class="num" class:text-danger={over}>
-                    {formatMoney(pm.expected, intlLocale())}{#if over}<span class="block text-xs font-semibold">{t('budget.overShort')}</span>{/if}
+                    {money(pm.expected)}{#if over}<span class="block text-xs font-semibold">{t('budget.overShort')}</span>{/if}
                   </td>
                   <td class="num">
                     <button type="button" class="btn btn-ghost btn-sm btn-icon" aria-label={t('events.removeRecipient', { name: person?.name ?? '' })} data-testid="recipient-remove-{r.person_id}" onclick={() => remove('event_recipient', r.id)}>
@@ -229,7 +229,7 @@
           {#each gifts as g (g.id)}
             <li class="flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
               <a href="/gifts/{g.id}" class="font-medium">{g.title}</a>
-              <span class="flex items-center gap-2"><StatusMenu gift={g} /><span class="num">{formatMoney(giftTotal(g), intlLocale())}</span></span>
+              <span class="flex items-center gap-2"><StatusMenu gift={g} /><span class="num">{money(giftTotal(g))}</span></span>
             </li>
           {/each}
         </ul>

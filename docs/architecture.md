@@ -77,7 +77,7 @@ compose.portainer.yaml  produkce, předem sestavený image z GHCR, externí sí�
 - **Read-modely** (dashboard, sezónní přehled, statistiky) se počítají na serveru (vynucení soukromí); poslední odpověď se cachuje v IndexedDB pro offline prohlížení. Lokální výpočty (`finance.ts`, stejná pravidla jako `money.rs`) slouží pro okamžité součty v seznamech a detailu.
 - **Odhlášení**: smaže IndexedDB daného účtu, cache read-modelů a odregistruje uživatelská data z SW cache (SW cachuje jen app shell a statická aktiva, nikdy `/api/*`).
 - **PWA**: `vite-plugin-pwa` (Workbox), manifest se `share_target` (GET `/share` s `title`, `text`, `url`), vlastní ikony (SVG + PNG 192/512 + maskable), `display: standalone`.
-- **i18n**: `src/lib/i18n/{cs,en}.ts`, typově kontrolované klíče, `Intl.NumberFormat('cs-CZ', {style:'currency', currency:'CZK'})`, `Intl.DateTimeFormat` s `timeZone: 'Europe/Prague'`.
+- **i18n**: `src/lib/i18n/{cs,en}.ts`, typově kontrolované klíče, `Intl.NumberFormat` s jazykem rozhraní a měnou instance (`src/lib/currency.svelte.ts`, nastavení `currency`), `Intl.DateTimeFormat` s `timeZone: 'Europe/Prague'`.
 - **UI**: Tailwind CSS 4 s tokeny (lesní zelená, tlumená zlatá, krémová, bordó), světlý/tmavý režim dle systému + ruční volba, desktop levý panel + detailní postranní panel, mobil spodní navigace + FAB „Přidat dárek“, klávesové zkratky, WCAG 2.2 AA (kontrast, focus ring, `aria-*`, cíle ≥ 24×24 px, na mobilu ≥ 44 px).
 
 ## Bezpečnost (souhrn)

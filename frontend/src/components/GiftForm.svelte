@@ -5,8 +5,8 @@
   import { create, mutate, store } from '../lib/data.svelte';
   import { today } from '../lib/dates';
   import { splitPreview } from '../lib/finance';
-  import { formatMoney } from '../lib/money';
-  import { intlLocale, t } from '../lib/i18n/index.svelte';
+  import { money } from '../lib/currency.svelte';
+  import { t } from '../lib/i18n/index.svelte';
   import { createModel } from '../lib/readmodels.svelte';
   import { eventStatusLabel, paymentLabel, priorityLabel, statusLabel, visibilityLabel } from '../lib/labels';
   import { navigate } from '../lib/router.svelte';
@@ -253,7 +253,7 @@
         <MoneyInput id="gf-ship" bind:value={shipping} bind:invalid={invalid.ship} testid="gift-shipping" />
       </Field>
     </div>
-    <p class="text-sm" data-testid="gift-total">{t('gift.total')}: <strong>{formatMoney(total, intlLocale())}</strong></p>
+    <p class="text-sm" data-testid="gift-total">{t('gift.total')}: <strong>{money(total)}</strong></p>
 
     <div class="grid gap-4 sm:grid-cols-2">
       <Field label={t('field.payment_status')} id="gf-payment">
@@ -285,7 +285,7 @@
               {:else}
                 <span class="hidden sm:block"></span>
               {/if}
-              <span class="num text-sm" data-testid="gift-preview-{id}">{formatMoney(part?.amount ?? 0, intlLocale())}</span>
+              <span class="num text-sm" data-testid="gift-preview-{id}">{money(part?.amount ?? 0)}</span>
             </li>
           {/each}
         </ul>

@@ -24,7 +24,8 @@ service, no telemetry, no external fonts or scripts.
 - **Privacy** – a gift can be private, shared with the family, or shared only with selected people;
   the recipient (linked account) cannot see it. The administrator has no extra access to other people's gifts in the app.
 - **Budgets and statistics** – budget per person, event, season and year; year-over-year comparison, breakdown by category,
-  person and month. All amounts are calculated in whole hellers (no decimal numbers).
+  person and month. All amounts are calculated in whole hundredths of the currency (no decimal numbers); the
+  administrator chooses the instance currency (default CZK).
 - **Offline and sync** – the PWA installs to the phone's home screen, data is stored locally and changes
   are synchronized when the connection returns; conflicts are resolved through a dialog, nothing is silently overwritten.
 - **Export and backup** – CSV (for Czech Excel) and JSON, JSON import, printing the overview, backup and restore of the whole instance.

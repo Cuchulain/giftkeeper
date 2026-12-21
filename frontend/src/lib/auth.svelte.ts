@@ -2,6 +2,7 @@
 // on logout and on user switch the previous user's IndexedDB (including the read-model cache) is deleted.
 
 import { ApiError, get, isNetworkError, onUnauthenticated, post, setCsrfToken } from './api';
+import { loadCurrency, resetCurrency } from './currency.svelte';
 import { closeData, openData, wipeUserData } from './data.svelte';
 import { clearRegistry, setRegistry } from './db';
 import { setLocale } from './i18n/index.svelte';
@@ -50,6 +51,7 @@ async function startSession(user: User, csrf: string | null): Promise<void> {
   writeLastUser(user);
   setLocale(user.locale);
   await openData(user.id);
+  void loadCurrency();
   if (csrf) await setRegistry(user.id, csrf).catch(() => undefined);
   auth.user = user;
   auth.status = 'authenticated';
@@ -64,6 +66,7 @@ async function endSession(wipe: boolean): Promise<void> {
   if (wipe) writeLastUser(null);
   await clearRegistry().catch(() => undefined);
   setCsrfToken(null);
+  resetCurrency();
   auth.user = null;
 }
 
@@ -117,6 +120,7 @@ export async function refreshSession(): Promise<boolean> {
     writeLastUser(me.user);
     setLocale(me.user.locale);
     auth.offlineStart = false;
+    void loadCurrency();
     return true;
   } catch {
     return false;

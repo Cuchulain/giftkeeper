@@ -6,7 +6,7 @@ This document is the contract between backend (`backend/`) and frontend (`fronte
 ## Conventions
 
 - **IDs** – UUID strings (lowercase, hyphenated). The client may generate them (UUID v4/v7) for any syncable entity.
-- **Money** – integers in minor units (CZK haléře): `12900` = 129,00 Kč. Never floats. Max `1_000_000_000_00`.
+- **Money** – integers in minor units (hundredths) of the instance currency (setting `currency`, default CZK, i.e. haléře): `12900` = 129,00 Kč. Never floats. Max `1_000_000_000_00`.
 - **Dates** – `"YYYY-MM-DD"`. Recurring day-of-year without a year (birth date with unknown year, name day) – `"--MM-DD"`.
 - **Timestamps** – RFC 3339 UTC with milliseconds, e.g. `"2026-12-20T16:00:00.000Z"`.
 - **Optional fields** – `null` means “not set”. On PATCH an omitted field is unchanged, `null` clears it.
@@ -78,8 +78,11 @@ type User = {
 - `DELETE /api/users/:id` (admin) → 204. Not self, not last admin. Gifts owned by the deleted user are deleted with them (documented).
 
 ### Settings
-- `GET /api/settings` → `{ "currency": "CZK", "timezone": "Europe/Prague", "default_locale": "cs" }`
-- `PATCH /api/settings` (admin) – same shape, partial.
+- `GET /api/settings` → `{ "currency": "CZK", "timezone": "Europe/Prague", "default_locale": "cs", "currencies": ["CZK", "EUR", …] }`
+  – `currencies` (read-only) lists the supported ISO 4217 codes: only currencies with two minor digits, because amounts are
+  stored in hundredths (CZK, EUR, USD, GBP, CHF, PLN, HUF, SEK, NOK, DKK, RON, CAD, AUD, NZD).
+- `PATCH /api/settings` (admin) `{currency?, timezone?, default_locale?}` – partial. `currency` must be one of `currencies`
+  (else 422 `invalid`). Changing the currency relabels all amounts; nothing is converted.
 - `GET /api/year-budgets` → `[{year, budget}]`; `PUT /api/year-budgets/:year` `{budget}` → `{year, budget}`; `DELETE /api/year-budgets/:year` → 204.
 
 ### Event templates

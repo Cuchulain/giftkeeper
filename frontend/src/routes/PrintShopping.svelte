@@ -3,7 +3,7 @@
   import { formatDate, today } from '../lib/dates';
   import { giftTotal } from '../lib/finance';
   import { intlLocale, t, tn } from '../lib/i18n/index.svelte';
-  import { formatMoney } from '../lib/money';
+  import { money } from '../lib/currency.svelte';
   import { personName, view } from '../lib/view.svelte';
   import type { Gift } from '../lib/types';
 
@@ -26,7 +26,7 @@
     return [...m.entries()].sort((a, b) => (a[0] === '' ? 1 : b[0] === '' ? -1 : a[0].localeCompare(b[0], 'cs')));
   });
   const grand = $derived(toBuy.reduce((s, g) => s + giftTotal(g), 0));
-  const f = (v: number) => formatMoney(v, intlLocale());
+  const f = (v: number) => money(v);
 </script>
 
 <div class="print-page mx-auto max-w-3xl p-4">

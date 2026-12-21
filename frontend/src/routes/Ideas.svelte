@@ -1,9 +1,9 @@
 <script lang="ts">
   import { ExternalLink, Link2, UserPlus } from '@lucide/svelte';
   import { mutate } from '../lib/data.svelte';
-  import { intlLocale, t } from '../lib/i18n/index.svelte';
+  import { t } from '../lib/i18n/index.svelte';
   import { giftTotal } from '../lib/finance';
-  import { formatMoney } from '../lib/money';
+  import { money } from '../lib/currency.svelte';
   import { toast } from '../lib/toast.svelte';
   import type { Gift } from '../lib/types';
   import { personName, view } from '../lib/view.svelte';
@@ -67,7 +67,7 @@
             <p class="text-sm text-muted">
               {g.recipients.length ? g.recipients.map((r) => personName(r.person_id)).join(', ') : t('ideas.unassigned')}
               {#if g.event_id}{' · '}{view.events.find((e) => e.id === g.event_id)?.name ?? '…'}{/if}
-              {#if giftTotal(g) > 0}{' · '}{formatMoney(giftTotal(g), intlLocale())}{/if}
+              {#if giftTotal(g) > 0}{' · '}{money(giftTotal(g))}{/if}
             </p>
             {#if safe(g.url)}<a href={safe(g.url)} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-sm break-all"><Link2 size={14} aria-hidden="true" />{g.url}<ExternalLink size={12} aria-hidden="true" /></a>{/if}
           </div>
