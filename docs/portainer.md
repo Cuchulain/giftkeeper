@@ -33,7 +33,7 @@ Do *Environment variables* zadejte (úplný seznam s popisy je v `.env.example`)
 | Proměnná | Význam | Výchozí |
 |---|---|---|
 | `GHCR_OWNER` | **povinná**: vlastník image v GHCR, malými písmeny | – |
-| `GIFTKEEPER_VERSION` | tag image: `0.1.0`, `latest`, `edge` | `edge` |
+| `GIFTKEEPER_VERSION` | tag image: `0.2.0`, `latest`, `edge` | `edge` |
 | `PROXY_NETWORK` | název externí sítě proxy | `frontend-proxy` |
 | `GIFTKEEPER_DOMAIN` | hostname pro caddy-docker-proxy label | `darky.rebma.cz` |
 | `GIFTKEEPER_PUBLIC_URL` | veřejná adresa pro kontrolu `Origin` | `https://darky.rebma.cz` |
@@ -43,7 +43,7 @@ Do *Environment variables* zadejte (úplný seznam s popisy je v `.env.example`)
 | `GIFTKEEPER_SESSION_TTL_DAYS`, `GIFTKEEPER_MAX_UPLOAD_MB`, `GIFTKEEPER_LOG`, `GIFTKEEPER_LOG_FORMAT` | viz `.env.example` | 30, 10, `info`, `json` |
 
 Pro průběžné nasazování z větve `main` používejte `GIFTKEEPER_VERSION=edge` (výchozí). Pro stabilní release
-můžete připnout konkrétní verzi (`GIFTKEEPER_VERSION=0.1.0`). Prázdnou hodnotu `GIFTKEEPER_SETUP_TOKEN`
+můžete připnout konkrétní verzi (`GIFTKEEPER_VERSION=0.2.0`). Prázdnou hodnotu `GIFTKEEPER_SETUP_TOKEN`
 raději vůbec nezadávejte.
 
 Stack vytvoří kontejner `giftkeeper` a svazek `giftkeeper_giftkeeper-data` (předpona je název stacku

@@ -41,7 +41,7 @@ This document is the contract between backend (`backend/`) and frontend (`fronte
 ## Public endpoints
 
 ### `GET /api/health`
-`200 {"status":"ok","version":"0.1.0"}` – checks DB connectivity (`SELECT 1`). Used by the container healthcheck.
+`200 {"status":"ok","version":"0.2.0"}` – checks DB connectivity (`SELECT 1`). Used by the container healthcheck.
 
 ### `GET /api/setup`
 `{"needs_setup": true, "token_required": false}` – `needs_setup` true only while the `users` table is empty.

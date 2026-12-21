@@ -7,6 +7,8 @@ Formát vychází z [Keep a Changelog](https://keepachangelog.com/cs/1.1.0/), ve
 
 ## [Unreleased]
 
+## [0.2.0] – 2026-12-21
+
 ### Added
 
 - Anglická verze dokumentace (`*.en.md`) s přepínačem jazyka.
@@ -17,7 +19,8 @@ Formát vychází z [Keep a Changelog](https://keepachangelog.com/cs/1.1.0/), ve
 
 ### Changed
 
-- Pole pro částky používají oddělovač desetin a symbol měny podle jazyka rozhraní (`Kč` / `CZK`).
+- Pole pro částky používají oddělovač desetin podle jazyka rozhraní a symbol měny instance v tomto jazyce
+  (např. `Kč` česky, `CZK` anglicky).
 - `PATCH /api/settings` přijme jen měnu ze seznamu `currencies` (dřív jakýkoli třípísmenný kód).
 - Popis aplikace v manifestu PWA je anglicky.
 

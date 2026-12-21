@@ -7,6 +7,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.2.0] – 2026-12-21
+
 ### Added
 
 - English version of the documentation (`*.en.md`) with a language switch.
@@ -17,7 +19,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
-- Money fields use the decimal separator and currency symbol of the UI language (`Kč` / `CZK`).
+- Money fields use the decimal separator of the UI language and show the instance currency's symbol in that language
+  (for example `Kč` in Czech, `CZK` in English).
 - `PATCH /api/settings` only accepts a currency from the `currencies` list (previously any three-letter code).
 - The app description in the PWA manifest is in English.
 

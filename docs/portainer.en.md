@@ -33,7 +33,7 @@ Enter these in *Environment variables* (the full list with descriptions is in `.
 | Variable | Meaning | Default |
 |---|---|---|
 | `GHCR_OWNER` | **required**: owner of the image in GHCR, lowercase | – |
-| `GIFTKEEPER_VERSION` | image tag: `0.1.0`, `latest`, `edge` | `edge` |
+| `GIFTKEEPER_VERSION` | image tag: `0.2.0`, `latest`, `edge` | `edge` |
 | `PROXY_NETWORK` | name of the proxy's external network | `frontend-proxy` |
 | `GIFTKEEPER_DOMAIN` | hostname for the caddy-docker-proxy label | `darky.rebma.cz` |
 | `GIFTKEEPER_PUBLIC_URL` | public address for the `Origin` check | `https://darky.rebma.cz` |
@@ -43,7 +43,7 @@ Enter these in *Environment variables* (the full list with descriptions is in `.
 | `GIFTKEEPER_SESSION_TTL_DAYS`, `GIFTKEEPER_MAX_UPLOAD_MB`, `GIFTKEEPER_LOG`, `GIFTKEEPER_LOG_FORMAT` | see `.env.example` | 30, 10, `info`, `json` |
 
 For continuous deployment from the `main` branch use `GIFTKEEPER_VERSION=edge` (the default). For a stable release
-you can pin a specific version (`GIFTKEEPER_VERSION=0.1.0`). It is better not to enter an empty value for `GIFTKEEPER_SETUP_TOKEN`
+you can pin a specific version (`GIFTKEEPER_VERSION=0.2.0`). It is better not to enter an empty value for `GIFTKEEPER_SETUP_TOKEN`
 at all.
 
 The stack creates the container `giftkeeper` and the volume `giftkeeper_giftkeeper-data` (the prefix is the stack name
