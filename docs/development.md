@@ -1,3 +1,5 @@
+**Česky** · [English](development.en.md)
+
 # Vývoj
 
 ## Požadavky
@@ -82,7 +84,8 @@ Podrobnosti o modulech: [architecture.md](architecture.md). Příkazy příkazov
 
 ## Konvence (z AGENTS.md)
 
-- Kód, identifikátory, komentáře a commit zprávy anglicky; uživatelská a provozní dokumentace česky.
+- Kód, identifikátory, komentáře a commit zprávy anglicky; uživatelská a provozní dokumentace česky a anglicky
+  (anglická verze v sourozeneckém souboru `*.en.md`, obě udržujte ve shodě; `api.md` je jen anglicky).
 - UI: čeština výchozí, angličtina druhá; všechny texty přes i18n klíče.
 - **Soukromí**: viditelnost dárků se počítá jen přes `backend/src/privacy.rs`. Každý nový endpoint s daty dárků
   potřebuje test, že obdarovaný skrytý dárek nevidí ani nepřímo (počty, součty, fotky, historie, export, sync).

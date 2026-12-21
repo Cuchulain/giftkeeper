@@ -1,3 +1,5 @@
+**Česky** · [English](backup-restore.en.md)
+
 # Záloha a obnova
 
 Všechna data GiftKeeperu jsou ve svazku `/data` kontejneru: SQLite databáze `giftkeeper.db`, fotografie
@@ -21,7 +23,7 @@ po obnově proto mohou zůstat přihlášení platná, která existovala v okam�
 
 ## 1. Záloha v aplikaci
 
-Přihlášený **správce**: *Nastavení → Správa → Záloha a obnova → stáhnout zálohu*. Prohlížeč stáhne archiv
+Přihlášený **správce**: *Nastavení → Záloha a obnova (správce) → Stáhnout zálohu*. Prohlížeč stáhne archiv
 (`GET /api/admin/backup`). Vhodné pro jednorázové stažení, např. před aktualizací.
 
 ## 2. Záloha příkazem
@@ -90,7 +92,7 @@ U produkčního stacku nahraďte název image (`ghcr.io/<vlastník>/giftkeeper:<
 
 ### C. V aplikaci
 
-Správce: *Nastavení → Správa → Záloha a obnova → nahrát archiv*. Server archiv zkontroluje (manifest, kontrola
+Správce: *Nastavení → Záloha a obnova (správce) → Nahrát zálohu k obnovení*. Server archiv zkontroluje (manifest, kontrola
 integrity SQLite, verze schématu) a připraví ho jako `/data/restore/pending.tar.gz` (odpověď `202 {"staged": true}`).
 Obnova se **provede při dalším startu**, takže kontejner restartujte:
 

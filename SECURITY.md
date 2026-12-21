@@ -1,3 +1,5 @@
+**Česky** · [English](SECURITY.en.md)
+
 # Bezpečnost
 
 ## Hlášení zranitelností

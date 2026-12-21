@@ -7,7 +7,10 @@
 
 ## Jazyk
 - Kód, identifikátory, komentáře, commit zprávy: anglicky.
-- Uživatelská a provozní dokumentace (`README.md`, `docs/*.md` kromě `api.md`/`database.md`/`development.md` mohou být česky i tak): česky.
+- Uživatelská a provozní dokumentace (`README.md`, `SECURITY.md`, `CHANGELOG.md`, `docs/*.md`): česky a k ní anglický
+  sourozenec `*.en.md` (u `docs/user-guide.cs.md` je to `docs/user-guide.en.md`) s přepínačem jazyka na prvním řádku.
+  Změna jedné verze = stejná změna v druhé. `docs/api.md` je jen anglicky. Interní soubory (`AGENTS.md`, `PLAN.md`,
+  `TASKS.md`, `HANDOFF.md`) jen česky.
 - UI: čeština výchozí, angličtina jako druhý jazyk; všechny texty přes i18n klíče.
 
 ## Nepřekročitelná pravidla

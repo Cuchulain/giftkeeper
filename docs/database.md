@@ -1,3 +1,5 @@
+**Česky** · [English](database.en.md)
+
 # Databáze GiftKeeper
 
 SQLite v režimu WAL (`journal_mode=WAL`, `synchronous=NORMAL`, `foreign_keys=ON`, `busy_timeout=5s`), soubor

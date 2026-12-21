@@ -1,7 +1,22 @@
+**Česky** · [English](CHANGELOG.en.md)
+
 # Changelog
 
 Formát vychází z [Keep a Changelog](https://keepachangelog.com/cs/1.1.0/), verzování dle
 [Semantic Versioning](https://semver.org/lang/cs/).
+
+## [Unreleased]
+
+### Added
+
+- Anglická verze dokumentace (`*.en.md`) s přepínačem jazyka.
+- Jazyk před přihlášením podle prohlížeče (čeština/slovenština → čeština, jinak angličtina) a přepínač
+  Čeština/English na přihlašovací obrazovce.
+
+### Changed
+
+- Pole pro částky používají oddělovač desetin a symbol měny podle jazyka rozhraní (`Kč` / `CZK`).
+- Popis aplikace v manifestu PWA je anglicky.
 
 ## [0.1.0] – 2026-12-21
 

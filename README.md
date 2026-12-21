@@ -1,3 +1,5 @@
+**Česky** · [English](README.en.md)
+
 # GiftKeeper
 
 Soukromý rodinný plánovač dárků pro vlastní hosting (self-hosted). Pomáhá s přípravou Yule, Vánoc,
@@ -42,7 +44,7 @@ služba, žádná telemetrie, žádné externí fonty ani skripty.
 Potřebujete Docker s pluginem Compose (na macOS doporučujeme [OrbStack](https://orbstack.dev)).
 
 ```sh
-git clone <adresa-tohoto-repozitáře> giftkeeper
+git clone https://github.com/Cuchulain/giftkeeper.git giftkeeper
 cd giftkeeper
 docker compose up -d --build
 ```
@@ -94,7 +96,7 @@ Podrobně v [docs/backup-restore.md](docs/backup-restore.md).
 ## Produkce (Portainer + reverzní proxy)
 
 Pro VPS slouží `compose.portainer.yaml`: hotový víceplatformní image z GitHub Container Registry
-(`ghcr.io/<vlastník>/giftkeeper`), žádný publikovaný port, připojení k externí síti reverzní proxy,
+(`ghcr.io/cuchulain/giftkeeper`), žádný publikovaný port, připojení k externí síti reverzní proxy,
 zpevněný kontejner (non-root, read-only rootfs, `cap_drop: ALL`). Výchozí produkční adresa je
 `https://darky.rebma.cz` a výchozí tag pro průběžné nasazování je `edge`. Workflow
 `.github/workflows/docker.yml` po pushi do `main` publikuje image do GHCR a při nastaveném secretu

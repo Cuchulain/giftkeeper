@@ -1,3 +1,5 @@
+**Česky** · [English](orbstack.en.md)
+
 # Lokální provoz v OrbStacku
 
 Postup platí i pro Docker Desktop nebo Docker na Linuxu; OrbStack je jen doporučená varianta na macOS.
@@ -31,7 +33,7 @@ Co `compose.yaml` nastavuje:
 ## První účet
 
 Otevřete aplikaci a vytvořte účet správce (heslo alespoň 10 znaků). Žádné výchozí heslo neexistuje.
-Další uživatele přidává správce v aplikaci (Nastavení → Správa).
+Další uživatele přidává správce v aplikaci (Nastavení → Uživatelé).
 
 ## Každodenní provoz
 

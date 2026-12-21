@@ -1,10 +1,13 @@
+**Česky** · [English](user-guide.en.md)
+
 # GiftKeeper – uživatelská příručka
 
 GiftKeeper vám pomáhá naplánovat dárky pro rodinu a přátele a uhlídat peníze. Je to soukromá aplikace
 na vašem vlastním serveru: nikdo cizí do ní nevidí a členové rodiny nevidí dárky, které jsou pro ně určeny.
 
 Názvy položek v menu níže odpovídají českému rozhraní. Jazyk (čeština / angličtina) a světlý či tmavý
-vzhled můžete změnit v Nastavení.
+vzhled volí každý uživatel v Nastavení (Vzhled a jazyk). Obrazovka pro založení prvního účtu nabízí Čeština/English;
+před přihlášením se aplikace řídí jazykem prohlížeče a na přihlašovací obrazovce je přepínač Čeština/English.
 
 ## Přihlášení a první kroky
 
@@ -96,7 +99,7 @@ počítá jednou. Podíly na jednotlivé osoby (pro osobní součty a statistiky
 
 Seznam **Dárky** lze prohledávat (název, popis, obchod, kategorie, vaše soukromé poznámky, jména příjemců)
 a filtrovat podle roku, sezóny, události, osoby, skupiny, stavu, priority, ceny, a rychlými filtry
-*nezaplacené*, *nezabalené*, *na cestě* a *nápady*. Řadit lze např. podle ceny, stavu, priority nebo termínu doručení.
+*nezaplacené*, *nezabalené*, *nedoručené* a *nápady*. Řadit lze např. podle ceny, stavu, priority nebo termínu doručení.
 
 ## Nápady a sdílení z Androidu
 
@@ -145,7 +148,7 @@ změnil někdo jiný, aplikace nic nepřepíše potichu a zobrazí **dialog konf
 
 ## Export, import a tisk
 
-V **Nastavení → Data**:
+V **Nastavení → Data a export**:
 
 - **CSV** (středník, kódování UTF-8 s BOM, otevře se v českém Excelu) – seznam dárků podle aktuálního filtru,
   jen dárky, které smíte vidět.
@@ -153,7 +156,7 @@ V **Nastavení → Data**:
   když je import novější a smíte je upravit).
 - **Tisk**: tisknutelný přehled dárků a nákupní seznam (`/print/gifts`, `/print/shopping`).
 
-Správce má v **Nastavení → Správa** navíc správu uživatelů a zálohy ([backup-restore.md](backup-restore.md)).
+Správce má v **Nastavení** navíc sekce Uživatelé a Záloha a obnova (správce) ([backup-restore.md](backup-restore.md)).
 
 ## Klávesové zkratky
 

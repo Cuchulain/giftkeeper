@@ -1,3 +1,5 @@
+**Česky** · [English](portainer.en.md)
+
 # Nasazení přes Portainer
 
 Produkční stack je v `compose.portainer.yaml`. Používá hotový image z GitHub Container Registry,

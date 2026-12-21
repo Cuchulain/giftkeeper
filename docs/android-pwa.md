@@ -1,3 +1,5 @@
+**Česky** · [English](android-pwa.en.md)
+
 # GiftKeeper na Androidu (PWA)
 
 GiftKeeper je progresivní webová aplikace: v Chrome ji můžete nainstalovat na plochu, chová se jako běžná

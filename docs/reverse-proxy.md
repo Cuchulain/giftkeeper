@@ -1,3 +1,5 @@
+**Česky** · [English](reverse-proxy.en.md)
+
 # Reverzní proxy, HTTPS a soukromá síť
 
 GiftKeeper naslouchá na HTTP port 8080 a TLS neřeší. Pro produkci ho dejte za reverzní proxy, která se stará o HTTPS.

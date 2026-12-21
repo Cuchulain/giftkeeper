@@ -1,3 +1,5 @@
+**Česky** · [English](architecture.en.md)
+
 # Architektura GiftKeeper
 
 GiftKeeper je jedna self-hosted aplikace: Rust server (Axum) servíruje REST API i sestavený
