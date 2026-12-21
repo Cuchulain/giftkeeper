@@ -8,14 +8,30 @@ const dictionaries: Record<Locale, Record<MessageKey, string>> = { cs, en };
 
 const state = $state<{ locale: Locale }>({ locale: detectLocale() });
 
+/**
+ * Locale before a user is known (after login the user's own locale applies): the saved choice first,
+ * then the browser's preferred languages in order – Czech or Slovak → `cs`, English → `en`. A browser
+ * that prefers only other languages gets English; no language information at all keeps the default `cs`.
+ */
+export function pickLocale(saved: string | null, languages: readonly string[]): Locale {
+  if (saved === 'cs' || saved === 'en') return saved;
+  for (const tag of languages) {
+    const primary = tag.toLowerCase().split('-')[0];
+    if (primary === 'cs' || primary === 'sk') return 'cs';
+    if (primary === 'en') return 'en';
+  }
+  return languages.length > 0 ? 'en' : 'cs';
+}
+
 function detectLocale(): Locale {
+  let saved: string | null = null;
   try {
-    const saved = localStorage.getItem('gk.locale');
-    if (saved === 'cs' || saved === 'en') return saved;
+    saved = localStorage.getItem('gk.locale');
   } catch {
     /* storage unavailable */
   }
-  return 'cs';
+  const languages = typeof navigator === 'undefined' ? [] : navigator.languages?.length ? navigator.languages : [navigator.language].filter(Boolean);
+  return pickLocale(saved, languages);
 }
 
 export function getLocale(): Locale {

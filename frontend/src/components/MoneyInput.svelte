@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { t } from '../lib/i18n/index.svelte';
-  import { moneyToInput, tryParseMoney } from '../lib/money';
+  import { getLocale, intlLocale, t } from '../lib/i18n/index.svelte';
+  import { currencySymbol, moneyToInput, tryParseMoney } from '../lib/money';
 
   interface Props {
     id: string;
@@ -26,13 +26,17 @@
     oncommit
   }: Props = $props();
 
-  let text = $state(moneyToInput(value));
+  // The parser accepts both separators; the formatted value follows the UI language.
+  const decimalSeparator = $derived(getLocale() === 'en' ? '.' : ',');
+  const symbol = $derived(currencySymbol(intlLocale()));
+
+  let text = $state(moneyToInput(value, getLocale() === 'en' ? '.' : ','));
   let last: number | null | undefined = value;
 
   $effect(() => {
     if (value !== last) {
       last = value;
-      text = moneyToInput(value);
+      text = moneyToInput(value, decimalSeparator);
       invalid = false;
     }
   });
@@ -57,7 +61,7 @@
 
   function handleBlur() {
     if (invalid) return;
-    text = moneyToInput(value);
+    text = moneyToInput(value, decimalSeparator);
     if (value !== focusValue) {
       focusValue = value;
       oncommit?.(value ?? null);
@@ -91,6 +95,6 @@
     onfocus={handleFocus}
     onkeydown={handleKey}
   />
-  <span class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-sm text-muted" aria-hidden="true">Kč</span>
+  <span class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-sm text-muted" aria-hidden="true">{symbol}</span>
   {#if invalid}<span class="sr-only" id="{id}-error">{t('error.field.invalid')}</span>{/if}
 </div>

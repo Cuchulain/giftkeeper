@@ -14,8 +14,9 @@ export default defineConfig({
       manifest: {
         name: 'GiftKeeper',
         short_name: 'GiftKeeper',
-        description: 'Soukromý rodinný plánovač dárků',
-        lang: 'cs',
+        // One manifest serves both UI languages; English keeps the install metadata readable for everyone.
+        description: 'Private family gift planner',
+        lang: 'en',
         dir: 'ltr',
         start_url: '/',
         scope: '/',

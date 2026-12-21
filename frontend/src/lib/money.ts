@@ -83,6 +83,11 @@ export function moneyToInput(amount: number | null | undefined, decimalSeparator
   return neg ? `-${out}` : out;
 }
 
+/** Currency symbol as `formatMoney` shows it for the locale (`Kč` in Czech, `CZK` in English). */
+export function currencySymbol(locale = 'cs-CZ', currency = 'CZK'): string {
+  return nf(locale, currency, false).formatToParts(0).find((p) => p.type === 'currency')?.value ?? currency;
+}
+
 const fmtCache = new Map<string, Intl.NumberFormat>();
 function nf(locale: string, currency: string, fraction: boolean): Intl.NumberFormat {
   const key = `${locale}|${currency}|${fraction}`;

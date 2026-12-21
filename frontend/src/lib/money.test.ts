@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatMoney, formatMoneyCsv, moneyToInput, parseMoney, tryParseMoney, MAX_MONEY } from './money';
+import { currencySymbol, formatMoney, formatMoneyCsv, moneyToInput, parseMoney, tryParseMoney, MAX_MONEY } from './money';
 
 describe('parseMoney', () => {
   it.each([
@@ -68,6 +68,15 @@ describe('formatMoney', () => {
   it('handles null and negative values', () => {
     expect(formatMoney(null)).toBe('–');
     expect(norm(formatMoney(-5050))).toContain('50,50');
+  });
+});
+
+describe('currencySymbol', () => {
+  it('matches the symbol formatMoney uses for the locale', () => {
+    expect(currencySymbol('cs-CZ')).toBe('Kč');
+    expect(currencySymbol('en-GB')).toBe('CZK');
+    expect(formatMoney(129900, 'en-GB')).toContain(currencySymbol('en-GB'));
+    expect(formatMoney(129900, 'cs-CZ')).toContain(currencySymbol('cs-CZ'));
   });
 });
 

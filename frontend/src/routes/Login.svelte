@@ -1,7 +1,8 @@
 <script lang="ts">
   import { ApiError, isNetworkError } from '../lib/api';
   import { login } from '../lib/auth.svelte';
-  import { t } from '../lib/i18n/index.svelte';
+  import { getLocale, setLocale, t } from '../lib/i18n/index.svelte';
+  import type { Locale } from '../lib/types';
   import { navigate, route } from '../lib/router.svelte';
   import Field from '../components/Field.svelte';
 
@@ -9,6 +10,10 @@
   let password = $state('');
   let busy = $state(false);
   let error = $state<string | null>(null);
+  const languages: [Locale, string][] = [
+    ['cs', 'Čeština'],
+    ['en', 'English']
+  ];
 
   async function submit(e: SubmitEvent) {
     e.preventDefault();
@@ -33,9 +38,14 @@
 <div class="mx-auto flex min-h-dvh max-w-md flex-col justify-center px-4 py-10">
   <div class="mb-6 flex items-center gap-3">
     <img src="/icon.svg" alt="" width="48" height="48" class="rounded-xl" />
-    <div>
+    <div class="min-w-0 flex-1">
       <h1 class="text-3xl font-semibold">{t('app.name')}</h1>
       <p class="text-muted">{t('login.subtitle')}</p>
+    </div>
+    <div class="flex gap-1.5 self-start" role="radiogroup" aria-label={t('settings.language')}>
+      {#each languages as [code, label] (code)}
+        <button type="button" role="radio" lang={code} aria-checked={getLocale() === code} class="chip" class:active={getLocale() === code} data-testid="login-lang-{code}" onclick={() => setLocale(code)}>{label}</button>
+      {/each}
     </div>
   </div>
   <main id="main" tabindex="-1" class="card card-pad outline-none">
