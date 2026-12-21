@@ -202,6 +202,15 @@ describe('outbox', () => {
     expect(store.gift.get(g.id)?.version).toBe(1);
   });
 
+  it('stores proxied field values such as Svelte $state arrays (structured clone rejects proxies)', async () => {
+    const g = await create('gift', { ...gift('Shared'), visibility: 'selected', shared_with: new Proxy(['u2'], {}) });
+    await mutate('gift', g.id, { shared_with: new Proxy(['u2', 'u3'], {}) });
+    const [created, updated] = await readOutbox();
+    expect(created?.changes.shared_with).toEqual(['u2']);
+    expect(updated?.changes.shared_with).toEqual(['u2', 'u3']);
+    expect(store.gift.get(g.id)?.shared_with).toEqual(['u2', 'u3']);
+  });
+
   it('cancels a record created and deleted offline without ever sending it', async () => {
     const g = await create('gift', gift('Temp'));
     await remove('gift', g.id);

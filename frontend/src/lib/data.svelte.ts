@@ -143,15 +143,20 @@ export type NewFields<E extends EntityName> = Partial<Omit<EntityMap[E], 'id' | 
   id?: string;
 };
 
-/** Create a record locally and queue a `create` op. Returns the optimistic record. */
+/**
+ * Create a record locally and queue a `create` op. Returns the optimistic record.
+ * Callers may pass reactive `$state` values; they are snapshotted because IndexedDB's
+ * structured clone rejects proxies.
+ */
 export function create<E extends EntityName>(entity: E, fields: NewFields<E>): Promise<EntityMap[E]> {
+  const plain = $state.snapshot(fields) as NewFields<E>;
   return withLock(async () => {
     const handle = getDb();
     const ts = nowIso();
     const rec = {
       ...DEFAULTS[entity],
-      ...fields,
-      id: fields.id ?? uuid(),
+      ...plain,
+      id: plain.id ?? uuid(),
       version: 0,
       created_at: ts,
       updated_at: ts
@@ -182,6 +187,7 @@ export function create<E extends EntityName>(entity: E, fields: NewFields<E>): P
 
 /** Apply `changes` locally and queue an `update` op containing only the fields that really changed. */
 export function mutate<E extends EntityName>(entity: E, id: string, changes: Partial<EntityMap[E]>): Promise<void> {
+  const plain = $state.snapshot(changes) as Partial<EntityMap[E]>;
   return withLock(async () => {
     const handle = getDb();
     const m = store[entity] as SvelteMap<string, EntityMap[E]>;
@@ -190,7 +196,7 @@ export function mutate<E extends EntityName>(entity: E, id: string, changes: Par
     const curRec = cur as unknown as Record<string, unknown>;
     const diff: Record<string, unknown> = {};
     const base: Record<string, unknown> = {};
-    for (const [field, value] of Object.entries(changes)) {
+    for (const [field, value] of Object.entries(plain)) {
       if (!(WRITABLE[entity] as readonly string[]).includes(field)) continue;
       if (jsonEqual(curRec[field], value)) continue;
       diff[field] = value;
