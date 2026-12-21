@@ -262,6 +262,8 @@ export const en: Record<MessageKey, string> = {
   'dashboard.count.other': '{n} items',
   'dashboard.more': '… and {n} more',
   'dashboard.seasonOverviewLink': 'Season overview (people × events)',
+  'dashboard.coverage': 'People coverage · {name}',
+  'dashboard.coverageFull': 'Full season overview',
   'quickAdd.title': 'Quick add a gift',
   'quickAdd.noPerson': 'No recipient',
 
@@ -416,6 +418,7 @@ export const en: Record<MessageKey, string> = {
   'overview.state.in_progress': 'In progress',
   'overview.state.done': 'Done',
   'overview.state.self': 'Your person',
+  'overview.personGifts': 'Gifts for {name} in season {season}',
 
   'people.new': 'New person',
   'people.edit': 'Edit person',

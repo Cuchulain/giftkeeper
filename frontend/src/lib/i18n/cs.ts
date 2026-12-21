@@ -271,6 +271,8 @@ export const cs = {
   'dashboard.count.other': '{n} položek',
   'dashboard.more': '… a dalších {n}',
   'dashboard.seasonOverviewLink': 'Přehled sezóny (osoby × události)',
+  'dashboard.coverage': 'Pokrytí osob · {name}',
+  'dashboard.coverageFull': 'Celý přehled sezóny',
   'quickAdd.title': 'Rychle přidat dárek',
   'quickAdd.noPerson': 'Bez příjemce',
 
@@ -428,6 +430,7 @@ export const cs = {
   'overview.state.in_progress': 'Rozpracováno',
   'overview.state.done': 'Hotovo',
   'overview.state.self': 'Vaše osoba',
+  'overview.personGifts': 'Dárky pro {name} v sezóně {season}',
 
   // people
   'people.new': 'Nová osoba',

@@ -1,13 +1,13 @@
 <script lang="ts">
   import { CalendarDays, TriangleAlert, UserX } from '@lucide/svelte';
   import { auth } from '../lib/auth.svelte';
-  import { dataState } from '../lib/data.svelte';
+  import { dataState, isPending } from '../lib/data.svelte';
   import { daysUntil, formatDate, formatDateLong, formatDateTime, today } from '../lib/dates';
   import { intlLocale, t } from '../lib/i18n/index.svelte';
   import { countdownLabel } from '../lib/labels';
   import { createModel } from '../lib/readmodels.svelte';
   import { formatMoney } from '../lib/money';
-  import type { Dashboard } from '../lib/types';
+  import type { Dashboard, SeasonOverview } from '../lib/types';
   import { eventName, personName, view } from '../lib/view.svelte';
   import BudgetBlock from '../components/BudgetBlock.svelte';
   import EmptyState from '../components/EmptyState.svelte';
@@ -16,9 +16,13 @@
   import PageHeader from '../components/PageHeader.svelte';
   import ProgressBar from '../components/ProgressBar.svelte';
   import QuickAddGift from '../components/QuickAddGift.svelte';
+  import SeasonCoverage from '../components/SeasonCoverage.svelte';
 
   const model = createModel<Dashboard>(() => '/dashboard');
   const d = $derived(model.data);
+  const seasonId = $derived(d?.season?.season.id ?? null);
+  // A season created offline is not on the server yet; its overview is loaded after the sync.
+  const coverage = createModel<SeasonOverview>(() => (seasonId && !isPending('season', seasonId) ? `/seasons/${seasonId}/overview` : null));
   const empty = $derived(dataState.ready && view.events.length === 0 && view.people.length === 0 && view.gifts.length === 0);
 
   function overBudgetLabel(o: Dashboard['over_budget'][number]): string {
@@ -102,6 +106,20 @@
       {/if}
     </section>
 
+    {#if d.season}
+      <section aria-labelledby="cov-h" data-testid="dashboard-coverage">
+        <div class="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <h2 id="cov-h" class="text-xl font-semibold">{t('dashboard.coverage', { name: d.season.season.name })}</h2>
+          <a href="/seasons/{d.season.season.id}" class="text-sm">{t('dashboard.coverageFull')}</a>
+        </div>
+        {#if coverage.data}
+          <SeasonCoverage overview={coverage.data} showCaption={false} level={3} />
+        {:else}
+          <p class="text-sm text-muted" role="status">{coverage.error ? t('common.loadError') : t('common.loading')}</p>
+        {/if}
+      </section>
+    {/if}
+
     <section aria-labelledby="bud-h" class="card card-pad grid gap-6 md:grid-cols-2">
       <h2 id="bud-h" class="sr-only">{t('dashboard.budgets')}</h2>
       <BudgetBlock label={t('dashboard.yearBudget', { year: d.year.year })} line={d.year.money} testid="year-budget" />
@@ -140,6 +158,8 @@
       </div>
     </section>
 
-    <p class="text-sm text-muted"><CalendarDays size={14} class="mr-1 inline" aria-hidden="true" /><a href="/seasons">{t('dashboard.seasonOverviewLink')}</a></p>
+    {#if !d.season}
+      <p class="text-sm text-muted"><CalendarDays size={14} class="mr-1 inline" aria-hidden="true" /><a href="/seasons">{t('dashboard.seasonOverviewLink')}</a></p>
+    {/if}
   </div>
 {/if}
