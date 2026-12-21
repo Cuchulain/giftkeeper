@@ -223,7 +223,9 @@ test('desktop scenario: data, privacy, offline sync and screenshots', async ({ p
 
   await uiLogin(page);
   await page.goto('/');
-  await expect(page.getByRole('link', { name: `Yule 2026 ${suffix}` })).toBeVisible({ timeout: 15_000 });
+  // The event also appears in the coverage matrix header once that loads; check the upcoming-events card.
+  await expect(page.getByTestId('upcoming-events').getByRole('link', { name: `Yule 2026 ${suffix}` })).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByTestId('dashboard-coverage').getByTestId('overview-table')).toBeVisible({ timeout: 15_000 });
   await page.screenshot({ path: path.join(SCREENSHOTS, 'dashboard.png'), fullPage: true });
 
   await page.goto(`/seasons/${data.seasonId}`);
