@@ -419,6 +419,10 @@ export const en: Record<MessageKey, string> = {
   'overview.state.done': 'Done',
   'overview.state.self': 'Your person',
   'overview.personGifts': 'Gifts for {name} in season {season}',
+  'overview.sort': 'Sort people',
+  'overview.sort.default': 'Default (group, name)',
+  'overview.sort.least_ready': 'Least ready first',
+  'overview.sort.most_ready': 'Most ready first',
 
   'people.new': 'New person',
   'people.edit': 'Edit person',

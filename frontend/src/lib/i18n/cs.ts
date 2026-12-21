@@ -431,6 +431,10 @@ export const cs = {
   'overview.state.done': 'Hotovo',
   'overview.state.self': 'Vaše osoba',
   'overview.personGifts': 'Dárky pro {name} v sezóně {season}',
+  'overview.sort': 'Řadit osoby',
+  'overview.sort.default': 'Výchozí (skupina, jméno)',
+  'overview.sort.least_ready': 'Od nejméně připravených',
+  'overview.sort.most_ready': 'Od nejvíce připravených',
 
   // people
   'people.new': 'Nová osoba',

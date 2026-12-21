@@ -1,5 +1,6 @@
 <script lang="ts">
   import { Check, CircleAlert, Clock, Lock, Minus } from '@lucide/svelte';
+  import { COVERAGE_SORTS, sortCoverageRows, type CoverageSort } from '../lib/coverage';
   import { formatDate } from '../lib/dates';
   import { intlLocale, t } from '../lib/i18n/index.svelte';
   import { formatMoney } from '../lib/money';
@@ -16,6 +17,17 @@
     level?: 2 | 3;
   }
   let { overview: o, showCaption = true, level = 2 }: Props = $props();
+
+  // A UI preference shared by the dashboard and the season page (like locale and theme, not user data).
+  const SORT_KEY = 'gk.coverageSort';
+  const saved = localStorage.getItem(SORT_KEY) as CoverageSort | null;
+  let sort = $state<CoverageSort>(saved && COVERAGE_SORTS.includes(saved) ? saved : 'default');
+  const rows = $derived(sortCoverageRows(o.rows, sort));
+
+  function setSort(e: Event) {
+    sort = (e.currentTarget as HTMLSelectElement).value as CoverageSort;
+    localStorage.setItem(SORT_KEY, sort);
+  }
 
   const stateLabel = (s: CellState) => t(`overview.state.${s}`);
   const stateClass: Record<CellState, string> = {
@@ -54,7 +66,14 @@
   <p class="card card-pad text-muted">{t('overview.noEvents')}</p>
 {:else if o.rows.length === 0}
   <p class="card card-pad text-muted">{t('overview.noPeople')}</p>
-{:else if md.current}
+{:else}
+  <div class="mb-3 flex items-center justify-end gap-2">
+    <label for="cov-sort-{o.season.id}" class="text-sm text-muted">{t('overview.sort')}</label>
+    <select id="cov-sort-{o.season.id}" class="select w-auto" value={sort} onchange={setSort} data-testid="overview-sort">
+      {#each COVERAGE_SORTS as s (s)}<option value={s}>{t(`overview.sort.${s}`)}</option>{/each}
+    </select>
+  </div>
+{#if md.current}
   <!-- Desktop matrix -->
   <div class="card overflow-x-auto">
     <table class="table" data-testid="overview-table">
@@ -72,7 +91,7 @@
         </tr>
       </thead>
       <tbody>
-        {#each o.rows as row (row.person_id)}
+        {#each rows as row (row.person_id)}
           <tr data-testid="overview-row" data-person-id={row.person_id}>
             <th scope="row" class="sticky left-0 bg-surface !whitespace-normal">
               <a href={personHref(row.person_id)} class="!text-ink font-medium" title={personLabel(row.person_id)} data-testid="overview-person-{row.person_id}">{personName(row.person_id)}</a>{#if row.is_self}<span class="badge ml-1">{t('overview.you')}</span>{/if}
@@ -115,7 +134,7 @@
 {:else}
   <!-- Mobile cards -->
   <ul class="m-0 list-none space-y-3 p-0" data-testid="overview-cards">
-    {#each o.rows as row (row.person_id)}
+    {#each rows as row (row.person_id)}
       <li class="card card-pad space-y-2" data-person-id={row.person_id}>
         <a href={personHref(row.person_id)} class="flex min-h-11 items-center justify-between gap-2 !text-ink no-underline" title={personLabel(row.person_id)} data-testid="overview-card-person-{row.person_id}">
           <svelte:element this={`h${level}`} class="text-base font-semibold">{personName(row.person_id)}{#if row.is_self}<span class="badge ml-1">{t('overview.you')}</span>{/if}</svelte:element>
@@ -140,4 +159,5 @@
       </li>
     {/each}
   </ul>
+{/if}
 {/if}
